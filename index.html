@@ -36,6 +36,7 @@ td,th{border:1px solid var(--line);padding:5px 6px;text-align:center}th{backgrou
 .warn{background:var(--ambbg);border:1px solid var(--amb);color:#6b4200;border-radius:10px;padding:10px;font-size:13px;margin-bottom:14px}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:0 12px 24px}
 .tool{display:none}.tool.on{display:block}
+.tests{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}.tests h4{margin:6px 0 2px;font-size:14px;color:var(--navy)}.tests ul{margin:0;padding-inline-start:20px}.tests small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
 </style></head><body class="ar">
 <header><div><h1><span class="ar">حاسبة الفرز للتمريض والأطباء</span><span class="en">Triage Calculator for Nurses and Doctors</span></h1>
 <p><span class="ar">عيادة فرز الطوارئ · مستشفى صامطة العام · لا تُخزَّن أي بيانات</span><span class="en">Emergency Triage Clinic · Samtah General Hospital · no data is stored</span></p></div>
@@ -342,7 +343,37 @@ function calcDKA(){
   var tb='<table>';rows.forEach(function(r){tb+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'});tb+='</table>';
   $("dk-out").innerHTML=box(cls,head+(kmsg?'<div class="act">'+kmsg+'</div>':'')+(rows.length?tb:'')+'<div style="margin-top:6px;font-size:13px">'+T("التصنيف: ADA للبالغين وISPAD للأطفال. العلاج حسب بروتوكول القسم.","Classification: ADA for adults, ISPAD for children. Treatment per the department protocol.")+'</div>');
 }
-function calcAll(){calcCDS();calcDKA();calcCH();calcP();calcCS();calcNews();calcQ();calcG();calcSI();calcF();calcA();calcK();calcH();calcC();calcW()}
+
+var G=["Point-of-care glucose","سكر الدم بالجهاز"],ECG=["ECG","تخطيط القلب ECG"],VBG=["Blood gas (pH, lactate, bicarbonate)","غازات الدم (pH، لاكتات، بيكربونات)"],CBC=["CBC","صورة دم كاملة CBC"],RFT=["Renal profile and electrolytes","وظائف الكلى والأملاح"],LFT=["Liver profile","وظائف الكبد"],COAG=["PT/INR and aPTT","اختبارات التخثر PT/INR وaPTT"],CRP=["CRP","CRP"],BC=["Blood cultures (before antibiotics, without delaying them)","مزرعة دم (قبل المضاد الحيوي دون تأخيره)"],UA=["Urinalysis","تحليل البول"],PREG=["Pregnancy test (women of childbearing age)","اختبار حمل (للنساء في سن الإنجاب)"],TROP=["High-sensitivity troponin","تروبونين عالي الحساسية"],CXR=["Chest X-ray","أشعة الصدر"],CTB=["Urgent non-contrast CT brain (do not delay for labs)","CT دماغ عاجل بدون صبغة (لا يُؤخَّر بسبب التحاليل)"],GRP=["Group and crossmatch","فصيلة الدم والتصالب"],KET=["Blood ketones (β-OHB)","كيتونات الدم (β-OHB)"],DDM=["D-dimer","D-dimer"],CTPA=["CT pulmonary angiogram (check renal function first)","CT شرايين الرئة (تحقق من الكلى أولاً)"],HBA=["HbA1c","السكر التراكمي HbA1c"],PCT=["Procalcitonin (if available)","بروكالسيتونين (إن توفر)"];
+var TESTS={
+ "n-out":{high:{n:[G,ECG,UA],d:[VBG,CBC,RFT,LFT,CRP,BC,COAG,CXR]},mid:{n:[G,ECG,UA],d:[VBG,CBC,RFT,CRP,BC,CXR]},low:{n:[G],d:[]}},
+ "q-out":{high:{n:[G,UA],d:[VBG,CBC,RFT,LFT,CRP,PCT,BC,COAG,CXR]},mid:{n:[G],d:[VBG,CBC,CRP,BC]},low:{n:[],d:[CBC,CRP]}},
+ "g-out":{high:{n:[G,ECG],d:[VBG,RFT,LFT,CBC,COAG,["Toxicology and alcohol level as indicated","فحص السموم ومستوى الكحول حسب الحاجة"],["CT brain as directed by the doctor","CT دماغ بتوجيه الطبيب"]]},mid:{n:[G,ECG],d:[VBG,RFT,CBC,["CT brain as directed by the doctor","CT دماغ بتوجيه الطبيب"]]},low:{n:[G],d:[]}},
+ "s-out":{high:{n:[ECG],d:[CBC,GRP,VBG,RFT,COAG,TROP,["Bedside ultrasound by the doctor","فحص بالموجات الصوتية عند الفراش بواسطة الطبيب"]]},mid:{n:[ECG],d:[CBC,VBG]},low:{n:[],d:[]}},
+ "f-out":{high:{n:[G,ECG],d:[CBC,COAG,RFT,TROP,CTB]},low:{n:[G],d:[]}},
+ "d-out":{high:{n:[G],d:[RFT,VBG,["Urine ketones","كيتونات البول"]]},mid:{n:[],d:[["Labs only if lethargic or not improving","تحاليل فقط عند الخمول أو عدم التحسن"]]},low:{n:[],d:[]}},
+ "h-out":{high:{n:[ECG],d:[TROP,CBC,RFT,CXR,["Repeat troponin per protocol","تكرار التروبونين حسب البروتوكول"]]},mid:{n:[ECG],d:[TROP,CBC,RFT,CXR,["Repeat troponin per protocol","تكرار التروبونين حسب البروتوكول"]]},low:{n:[ECG],d:[TROP,["Repeat troponin per protocol","تكرار التروبونين حسب البروتوكول"]]}},
+ "c-out":{high:{n:[G],d:[CXR,CBC,RFT,CRP,VBG,BC,["Sputum culture and urinary antigens","مزرعة بلغم وفحص مستضدات البول"]]},mid:{n:[G],d:[CXR,CBC,RFT,CRP,BC]},low:{n:[],d:[CXR,CBC,CRP]}},
+ "w-out":{high:{n:[ECG,PREG],d:[CTPA,TROP,VBG,RFT,CBC,CXR]},low:{n:[ECG,PREG],d:[DDM,CXR]}},
+ "ch-out":{high:{n:[G],d:[["CT head (the test itself)","CT رأس (هو الفحص المطلوب)"],COAG,CBC]},mid:{n:[G],d:[["CT head (the test itself)","CT رأس (هو الفحص المطلوب)"],COAG]},low:{n:[],d:[["PT/INR only if on anticoagulants","PT/INR فقط إذا يأخذ مميعات"]]}},
+ "p-out":{high:{n:[G],d:[["CT head (the test itself)","CT رأس (هو الفحص المطلوب)"]]},mid:{n:[G],d:[["Observation or CT per the doctor","مراقبة أو CT حسب الطبيب"]]},low:{n:[],d:[]}},
+ "cs-out":{mid:{n:[],d:[["Cervical spine imaging (the test itself)","تصوير الرقبة (هو الفحص المطلوب)"]]},low:{n:[],d:[]}},
+ "dk-out":{any:{n:[G,ECG,UA,PREG],d:[VBG,KET,RFT,CBC,["Infection screen as indicated (cultures, chest X-ray)","فحص العدوى حسب الحاجة (مزارع، أشعة صدر)"],HBA,["Lipase if abdominal pain","ليبيز عند ألم البطن"],["Repeat glucose, potassium and gas per protocol","تكرار السكر والبوتاسيوم والغازات حسب البروتوكول"]]}}
+};
+function tl(a){return a.map(function(x){return "<li>"+T(x[1],x[0])+"</li>"}).join("")}
+function addTests(){
+  Object.keys(TESTS).forEach(function(id){
+    var el=$(id),r=el&&el.querySelector(".res");if(!r)return;
+    var cls=r.classList.contains("high")?"high":r.classList.contains("mid")?"mid":"low";
+    var def=TESTS[id],t=def.any||def[cls]||def.low;if(!t||(!t.n.length&&!t.d.length))return;
+    var h='<div class="tests"><h4>'+T("التحاليل والفحوصات المطلوبة","Suggested tests and investigations")+'</h4>';
+    if(t.n.length)h+='<b>'+T("تبدأها الممرضة حسب البروتوكول:","Nurse-initiated per protocol:")+'</b><ul>'+tl(t.n)+'</ul>';
+    if(t.d.length)h+='<b>'+T("بأمر الطبيب:","On the doctor's order:")+'</b><ul>'+tl(t.d)+'</ul>';
+    h+='<small>'+T("اقتراحات عامة للمساعدة، والقرار للطبيب حسب الحالة وبروتوكولات المستشفى.","General suggestions only; the doctor decides by case and hospital protocols.")+'</small></div>';
+    r.insertAdjacentHTML("beforeend",h);
+  });
+}
+function calcAll(){calcCDS();calcDKA();calcCH();calcP();calcCS();calcNews();calcQ();calcG();calcSI();calcF();calcA();calcK();calcH();calcC();calcW();addTests()}
 document.addEventListener("input",calcAll);document.addEventListener("change",calcAll);
 setOptions();buildNav();calcAll();
 </script></body></html>
