@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triage Calculator | حاسبة الفرز</title>
+<style>
+:root{--ink:#16233a;--mut:#56627a;--navy:#1f3a5f;--red:#c62828;--redbg:#fdecec;--grn:#1b7f4b;--grnbg:#e7f6ee;--amb:#b26a00;--ambbg:#fff4e0;--line:#c9d1de;--bg:#f4f6fa;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5}
+body.ar .en{display:none}body.en .ar{display:none}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.9}
+#lang{flex:none;border:1px solid #fff;background:transparent;color:#fff;border-radius:18px;padding:6px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;align-items:center}
+nav button{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+nav .grp{flex:none;font-size:12px;color:var(--mut);padding:0 4px}
+main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:14px;margin-bottom:3px;color:var(--mut)}
+input[type=number],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:17px;font-family:inherit;background:#fff;color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;background:#fff;color:var(--ink);font-size:15px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.res{margin-top:12px;padding:12px;border-radius:10px;border:2px solid var(--line);background:#fafbfd}
+.res .big{font-size:28px;font-weight:700}
+.res.low{border-color:var(--grn);background:var(--grnbg)}
+.res.mid{border-color:var(--amb);background:var(--ambbg)}
+.res.high{border-color:var(--red);background:var(--redbg)}
+.res .act{font-weight:700;margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+td,th{border:1px solid var(--line);padding:5px 6px;text-align:center}th{background:#eef2f8}
+.s1{background:#fff9e0}.s2{background:#ffe7c4}.s3{background:#ffd0d0;font-weight:700}
+.btn{display:inline-block;margin-top:8px;padding:8px 14px;border:1px solid var(--line);background:#fff;border-radius:8px;font-family:inherit;font-size:14px;cursor:pointer}
+.warn{background:var(--ambbg);border:1px solid var(--amb);color:#6b4200;border-radius:10px;padding:10px;font-size:13px;margin-bottom:14px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:0 12px 24px}
+.tool{display:none}.tool.on{display:block}
+</style></head><body class="ar">
+<header><div><h1><span class="ar">حاسبة الفرز للتمريض والأطباء</span><span class="en">Triage Calculator for Nurses and Doctors</span></h1>
+<p><span class="ar">عيادة فرز الطوارئ · مستشفى صامطة العام · لا تُخزَّن أي بيانات</span><span class="en">Emergency Triage Clinic · Samtah General Hospital · no data is stored</span></p></div>
+<button id="lang" onclick="toggleLang()">English</button></header>
+<nav id="nav"></nav>
+<main>
+<div class="warn"><span class="ar">أداة مساعدة للقرار، لا تغني عن الحكم السريري ولا تستبدل بروتوكولات المستشفى ومسارات التجمع. مسودة غير معتمدة. لا تُدخل اسم المريض أو رقمه.</span><span class="en">Decision support only. It does not replace clinical judgement, hospital protocols or the cluster pathways. Draft, not approved. Do not enter the patient's name or ID.</span></div>
+
+<section class="tool" id="t-news"><div class="card"><h2>NEWS2</h2>
+<p class="sub"><span class="ar">National Early Warning Score 2 (الكلية الملكية للأطباء). شدة المرض من العلامات الحيوية.</span><span class="en">National Early Warning Score 2 (Royal College of Physicians). Illness severity from vital signs.</span></p>
+<div class="grid">
+<div><label><span class="ar">معدل التنفس (/دقيقة)</span><span class="en">Respiratory rate (/min)</span></label><input type="number" id="n-rr" inputmode="decimal"></div>
+<div><label>SpO₂ (%)</label><input type="number" id="n-spo" inputmode="decimal"></div>
+<div><label><span class="ar">مقياس SpO₂</span><span class="en">SpO₂ scale</span></label><select id="n-scale"><option value="1" data-ar="Scale 1 (عادي)" data-en="Scale 1 (standard)"></option><option value="2" data-ar="Scale 2 (هدف 88–92%)" data-en="Scale 2 (target 88–92%)"></option></select></div>
+<div><label><span class="ar">أكسجين مساعد؟</span><span class="en">Supplemental oxygen?</span></label><select id="n-o2"><option value="0" data-ar="هواء الغرفة" data-en="Room air"></option><option value="1" data-ar="أكسجين" data-en="Oxygen"></option></select></div>
+<div><label><span class="ar">الضغط الانقباضي (mmHg)</span><span class="en">Systolic BP (mmHg)</span></label><input type="number" id="n-sbp" inputmode="decimal"></div>
+<div><label><span class="ar">النبض (/دقيقة)</span><span class="en">Pulse (/min)</span></label><input type="number" id="n-hr" inputmode="decimal"></div>
+<div><label><span class="ar">الوعي</span><span class="en">Consciousness</span></label><select id="n-cons"><option value="0" data-ar="Alert (واعٍ)" data-en="Alert"></option><option value="3" data-ar="اضطراب جديد / V / P / U" data-en="New confusion / V / P / U"></option></select></div>
+<div><label><span class="ar">الحرارة (°C)</span><span class="en">Temperature (°C)</span></label><input type="number" step="0.1" id="n-temp" inputmode="decimal"></div>
+</div><div id="n-out"></div><button class="btn" onclick="resetTool('t-news')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+
+<section class="tool" id="t-qsofa"><div class="card"><h2>qSOFA</h2>
+<p class="sub"><span class="ar">فحص سريع لخطر الإنتان عند شك بعدوى.</span><span class="en">Quick sepsis-risk screen when infection is suspected.</span></p>
+<label class="chk"><input type="checkbox" class="q"><span><span class="ar">معدل التنفس ≥ 22 / دقيقة</span><span class="en">Respiratory rate ≥ 22 / min</span></span></label>
+<label class="chk"><input type="checkbox" class="q"><span><span class="ar">تغيّر في الوعي (GCS أقل من 15)</span><span class="en">Altered mentation (GCS below 15)</span></span></label>
+<label class="chk"><input type="checkbox" class="q"><span><span class="ar">الضغط الانقباضي ≤ 100 mmHg</span><span class="en">Systolic BP ≤ 100 mmHg</span></span></label>
+<div id="q-out"></div><button class="btn" onclick="resetTool('t-qsofa')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+
+<section class="tool" id="t-gcs"><div class="card"><h2>GCS</h2><p class="sub">Glasgow Coma Scale</p>
+<div class="grid">
+<div><label><span class="ar">فتح العين</span><span class="en">Eye opening</span></label><select id="g-e"><option value="4" data-ar="4 تلقائي" data-en="4 Spontaneous"></option><option value="3" data-ar="3 للصوت" data-en="3 To voice"></option><option value="2" data-ar="2 للألم" data-en="2 To pain"></option><option value="1" data-ar="1 لا يفتح" data-en="1 None"></option></select></div>
+<div><label><span class="ar">الكلام</span><span class="en">Verbal</span></label><select id="g-v"><option value="5" data-ar="5 موجَّه" data-en="5 Oriented"></option><option value="4" data-ar="4 مشوَّش" data-en="4 Confused"></option><option value="3" data-ar="3 كلمات غير مناسبة" data-en="3 Inappropriate words"></option><option value="2" data-ar="2 أصوات غير مفهومة" data-en="2 Incomprehensible sounds"></option><option value="1" data-ar="1 لا كلام" data-en="1 None"></option></select></div>
+<div><label><span class="ar">الحركة</span><span class="en">Motor</span></label><select id="g-m"><option value="6" data-ar="6 يطيع الأوامر" data-en="6 Obeys commands"></option><option value="5" data-ar="5 يحدد مكان الألم" data-en="5 Localises pain"></option><option value="4" data-ar="4 انسحاب من الألم" data-en="4 Withdraws"></option><option value="3" data-ar="3 انثناء غير طبيعي" data-en="3 Abnormal flexion"></option><option value="2" data-ar="2 بسط غير طبيعي" data-en="2 Extension"></option><option value="1" data-ar="1 لا حركة" data-en="1 None"></option></select></div>
+</div><div id="g-out"></div></div></section>
+
+<section class="tool" id="t-si"><div class="card"><h2>Shock Index</h2>
+<p class="sub"><span class="ar">النبض ÷ الضغط الانقباضي.</span><span class="en">Heart rate ÷ systolic BP.</span></p>
+<div class="grid"><div><label><span class="ar">النبض (/دقيقة)</span><span class="en">Heart rate (/min)</span></label><input type="number" id="s-hr" inputmode="decimal"></div>
+<div><label><span class="ar">الضغط الانقباضي</span><span class="en">Systolic BP</span></label><input type="number" id="s-sbp" inputmode="decimal"></div></div>
+<div id="s-out"></div><button class="btn" onclick="resetTool('t-si')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+
+<section class="tool" id="t-fast"><div class="card"><h2>FAST</h2>
+<p class="sub"><span class="ar">الجلطة الدماغية: أي علامة إيجابية = تفعيل المسار.</span><span class="en">Stroke: any positive sign = activate the pathway.</span></p>
+<label class="chk"><input type="checkbox" class="f"><span><span class="ar">الوجه: انحراف أو ضعف في جانب الوجه</span><span class="en">Face: drooping or weakness on one side</span></span></label>
+<label class="chk"><input type="checkbox" class="f"><span><span class="ar">الذراع: ضعف أو سقوط عند رفع الذراعين</span><span class="en">Arm: weakness or drift when both arms are raised</span></span></label>
+<label class="chk"><input type="checkbox" class="f"><span><span class="ar">الكلام: ثقل أو غموض أو صعوبة</span><span class="en">Speech: slurred, unclear or difficult</span></span></label>
+<div id="f-out"></div><button class="btn" onclick="resetTool('t-fast')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+
+<section class="tool" id="t-ank"><div class="card"><h2>Ottawa Ankle / Foot</h2>
+<p class="sub"><span class="ar">هل يلزم أشعة للكاحل أو القدم بعد الإصابة؟</span><span class="en">Is an ankle or foot X-ray needed after injury?</span></p>
+<p><b><span class="ar">الكاحل</span><span class="en">Ankle</span></b></p>
+<label class="chk"><input type="checkbox" id="a-main"><span><span class="ar">ألم في منطقة الكعبين</span><span class="en">Pain in the malleolar zone</span></span></label>
+<label class="chk"><input type="checkbox" class="a"><span><span class="ar">ألم عند الضغط على الحافة الخلفية أو طرف الكعب الوحشي (آخر 6 سم)</span><span class="en">Tenderness at the posterior edge or tip of the lateral malleolus (distal 6 cm)</span></span></label>
+<label class="chk"><input type="checkbox" class="a"><span><span class="ar">ألم عند الضغط على الحافة الخلفية أو طرف الكعب الإنسي (آخر 6 سم)</span><span class="en">Tenderness at the posterior edge or tip of the medial malleolus (distal 6 cm)</span></span></label>
+<label class="chk"><input type="checkbox" class="a"><span><span class="ar">لا يستطيع تحميل الوزن 4 خطوات (بعد الإصابة وفي القسم)</span><span class="en">Cannot bear weight for 4 steps (at injury and in the ED)</span></span></label>
+<p><b><span class="ar">القدم</span><span class="en">Foot</span></b></p>
+<label class="chk"><input type="checkbox" id="f-main"><span><span class="ar">ألم في منتصف القدم</span><span class="en">Pain in the midfoot</span></span></label>
+<label class="chk"><input type="checkbox" class="b"><span><span class="ar">ألم عند الضغط على قاعدة المشط الخامس</span><span class="en">Tenderness at the base of the 5th metatarsal</span></span></label>
+<label class="chk"><input type="checkbox" class="b"><span><span class="ar">ألم عند الضغط على العظم الزورقي</span><span class="en">Tenderness at the navicular</span></span></label>
+<label class="chk"><input type="checkbox" class="b"><span><span class="ar">لا يستطيع تحميل الوزن 4 خطوات</span><span class="en">Cannot bear weight for 4 steps</span></span></label>
+<div id="a-out"></div><button class="btn" onclick="resetTool('t-ank')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+
+<section class="tool" id="t-knee"><div class="card"><h2>Ottawa Knee</h2>
+<p class="sub"><span class="ar">أشعة الركبة بعد الإصابة إذا وُجد أي بند.</span><span class="en">Knee X-ray after injury if any item is present.</span></p>
+<label class="chk"><input type="checkbox" class="k"><span><span class="ar">العمر 55 سنة أو أكثر</span><span class="en">Age 55 or older</span></span></label>
+<label class="chk"><input type="checkbox" class="k"><span><span class="ar">ألم معزول عند الضغط على الرضفة</span><span class="en">Isolated tenderness of the patella</span></span></label>
+<label class="chk"><input type="checkbox" class="k"><span><span class="ar">ألم عند الضغط على رأس الشظية</span><span class="en">Tenderness at the head of the fibula</span></span></label>
+<label class="chk"><input type="checkbox" class="k"><span><span class="ar">لا يستطيع ثني الركبة إلى 90 درجة</span><span class="en">Cannot flex the knee to 90 degrees</span></span></label>
+<label class="chk"><input type="checkbox" class="k"><span><span class="ar">لا يستطيع تحميل الوزن 4 خطوات</span><span class="en">Cannot bear weight for 4 steps</span></span></label>
+<div id="k-out"></div><button class="btn" onclick="resetTool('t-knee')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+
+<section class="tool" id="t-heart"><div class="card"><h2>HEART Score</h2>
+<p class="sub"><span class="ar">للأطباء: خطر الأحداث القلبية في ألم الصدر.</span><span class="en">For doctors: cardiac event risk in chest pain.</span></p>
+<div class="grid">
+<div><label>History</label><select id="h-h"><option value="0" data-ar="0 قليل الشك" data-en="0 Slightly suspicious"></option><option value="1" data-ar="1 متوسط الشك" data-en="1 Moderately suspicious"></option><option value="2" data-ar="2 شديد الشك" data-en="2 Highly suspicious"></option></select></div>
+<div><label>ECG</label><select id="h-e"><option value="0" data-ar="0 طبيعي" data-en="0 Normal"></option><option value="1" data-ar="1 تغيّرات غير نوعية" data-en="1 Non-specific repolarisation"></option><option value="2" data-ar="2 انخفاض ST ذو دلالة" data-en="2 Significant ST deviation"></option></select></div>
+<div><label>Age</label><select id="h-a"><option value="0" data-ar="0 أقل من 45" data-en="0 Under 45"></option><option value="1" data-ar="1 من 45 إلى 64" data-en="1 45 to 64"></option><option value="2" data-ar="2 65 فأكثر" data-en="2 65 or older"></option></select></div>
+<div><label>Risk factors</label><select id="h-r"><option value="0" data-ar="0 بدون" data-en="0 None"></option><option value="1" data-ar="1 عامل أو اثنان" data-en="1 One or two"></option><option value="2" data-ar="2 ثلاثة أو أكثر أو مرض شرياني معروف" data-en="2 Three or more, or known atherosclerosis"></option></select></div>
+<div><label>Troponin</label><select id="h-t"><option value="0" data-ar="0 ضمن الطبيعي" data-en="0 Normal"></option><option value="1" data-ar="1 من 1 إلى 3 أضعاف الحد" data-en="1 1 to 3 times the limit"></option><option value="2" data-ar="2 أكثر من 3 أضعاف" data-en="2 More than 3 times the limit"></option></select></div>
+</div><div id="h-out"></div></div></section>
+
+<section class="tool" id="t-curb"><div class="card"><h2>CURB-65</h2>
+<p class="sub"><span class="ar">للأطباء: شدة الالتهاب الرئوي.</span><span class="en">For doctors: pneumonia severity.</span></p>
+<label class="chk"><input type="checkbox" class="c"><span><span class="ar">اضطراب جديد في الوعي (Confusion)</span><span class="en">New confusion</span></span></label>
+<label class="chk"><input type="checkbox" class="c"><span><span class="ar">اليوريا > 7 mmol/L (BUN > 19 mg/dL)</span><span class="en">Urea > 7 mmol/L (BUN > 19 mg/dL)</span></span></label>
+<label class="chk"><input type="checkbox" class="c"><span><span class="ar">معدل التنفس ≥ 30 / دقيقة</span><span class="en">Respiratory rate ≥ 30 / min</span></span></label>
+<label class="chk"><input type="checkbox" class="c"><span><span class="ar">الضغط الانقباضي < 90 أو الانبساطي ≤ 60</span><span class="en">Systolic BP < 90 or diastolic ≤ 60</span></span></label>
+<label class="chk"><input type="checkbox" class="c"><span><span class="ar">العمر 65 سنة أو أكثر</span><span class="en">Age 65 or older</span></span></label>
+<div id="c-out"></div><button class="btn" onclick="resetTool('t-curb')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+
+<section class="tool" id="t-wells"><div class="card"><h2>Wells (PE)</h2>
+<p class="sub"><span class="ar">للأطباء: احتمال الانسداد الرئوي.</span><span class="en">For doctors: likelihood of pulmonary embolism.</span></p>
+<label class="chk"><input type="checkbox" class="w" data-p="3"><span><span class="ar">علامات جلطة وريدية عميقة (+3)</span><span class="en">Clinical signs of DVT (+3)</span></span></label>
+<label class="chk"><input type="checkbox" class="w" data-p="3"><span><span class="ar">الانسداد الرئوي أرجح من تشخيص آخر (+3)</span><span class="en">PE is the most likely diagnosis (+3)</span></span></label>
+<label class="chk"><input type="checkbox" class="w" data-p="1.5"><span><span class="ar">نبض > 100 (+1.5)</span><span class="en">Heart rate > 100 (+1.5)</span></span></label>
+<label class="chk"><input type="checkbox" class="w" data-p="1.5"><span><span class="ar">جراحة أو شلل حركي خلال 4 أسابيع (+1.5)</span><span class="en">Surgery or immobilisation within 4 weeks (+1.5)</span></span></label>
+<label class="chk"><input type="checkbox" class="w" data-p="1.5"><span><span class="ar">جلطة وريدية أو انسداد رئوي سابق (+1.5)</span><span class="en">Previous DVT or PE (+1.5)</span></span></label>
+<label class="chk"><input type="checkbox" class="w" data-p="1"><span><span class="ar">نفث دم (+1)</span><span class="en">Haemoptysis (+1)</span></span></label>
+<label class="chk"><input type="checkbox" class="w" data-p="1"><span><span class="ar">سرطان نشط (+1)</span><span class="en">Active malignancy (+1)</span></span></label>
+<div id="w-out"></div><button class="btn" onclick="resetTool('t-wells')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+<section class="tool" id="t-cchr"><div class="card"><h2>Canadian CT Head Rule</h2><p class="sub"><span class="ar">للأطباء: إصابة رأس خفيفة (GCS 13–15) مع فقدان وعي أو فقدان ذاكرة أو تشوّش، عمر 16 سنة فأكثر.</span><span class="en">For doctors: minor head injury (GCS 13–15) with loss of consciousness, amnesia or disorientation, age 16 or older.</span></p><p><b><span class="ar">عوامل الخطر العالي</span><span class="en">High-risk factors</span></b></p><label class="chk"><input type="checkbox" class="ch"><span><span class="ar">GCS أقل من 15 بعد ساعتين من الإصابة</span><span class="en">GCS below 15 two hours after injury</span></span></label>
+<label class="chk"><input type="checkbox" class="ch"><span><span class="ar">اشتباه كسر جمجمة مفتوح أو منخفس</span><span class="en">Suspected open or depressed skull fracture</span></span></label>
+<label class="chk"><input type="checkbox" class="ch"><span><span class="ar">علامة على كسر قاعدة الجمجمة</span><span class="en">Any sign of basal skull fracture</span></span></label>
+<label class="chk"><input type="checkbox" class="ch"><span><span class="ar">قيء مرتين أو أكثر</span><span class="en">Vomiting two or more times</span></span></label>
+<label class="chk"><input type="checkbox" class="ch"><span><span class="ar">العمر 65 سنة أو أكثر</span><span class="en">Age 65 or older</span></span></label>
+<p><b><span class="ar">عوامل الخطر المتوسط</span><span class="en">Medium-risk factors</span></b></p><label class="chk"><input type="checkbox" class="cm"><span><span class="ar">فقدان ذاكرة قبل الإصابة 30 دقيقة أو أكثر</span><span class="en">Amnesia before impact of 30 minutes or more</span></span></label>
+<label class="chk"><input type="checkbox" class="cm"><span><span class="ar">آلية إصابة خطرة (مشاة صدمتهم سيارة، قذف من مركبة، سقوط من ارتفاع 3 أقدام أو 5 درجات)</span><span class="en">Dangerous mechanism (pedestrian struck, ejected from vehicle, fall from 3 ft or 5 stairs)</span></span></label>
+<div id="ch-out"></div><button class="btn" onclick="resetTool('t-cchr')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+<section class="tool" id="t-pec"><div class="card"><h2>PECARN Head Injury</h2><p class="sub"><span class="ar">للأطباء: إصابة رأس عند الأطفال (أقل من 18 سنة) مع GCS 14–15.</span><span class="en">For doctors: paediatric head injury (under 18) with GCS 14–15.</span></p><label><span class="ar">الفئة العمرية</span><span class="en">Age group</span></label><select id="p-age" onchange="calcP()"><option value="0" data-ar="أقل من سنتين" data-en="Under 2 years"></option><option value="1" data-ar="سنتان فأكثر" data-en="2 years or older"></option></select><div id="p-young"><p><b><span class="ar">عالي الخطر</span><span class="en">High risk</span></b></p><label class="chk"><input type="checkbox" class="ph0"><span><span class="ar">GCS أقل من 15 أو تغيّر في الحالة العقلية</span><span class="en">GCS below 15 or altered mental status</span></span></label>
+<label class="chk"><input type="checkbox" class="ph0"><span><span class="ar">كسر جمجمة يُلمس</span><span class="en">Palpable skull fracture</span></span></label>
+<p><b><span class="ar">متوسط الخطر</span><span class="en">Intermediate risk</span></b></p><label class="chk"><input type="checkbox" class="pm0"><span><span class="ar">ورم دموي فروة الرأس في المنطقة القفوية أو الجدارية أو الصدغية</span><span class="en">Occipital, parietal or temporal scalp haematoma</span></span></label>
+<label class="chk"><input type="checkbox" class="pm0"><span><span class="ar">فقدان وعي 5 ثوانٍ أو أكثر</span><span class="en">Loss of consciousness for 5 seconds or more</span></span></label>
+<label class="chk"><input type="checkbox" class="pm0"><span><span class="ar">آلية إصابة شديدة (حادث مروري شديد، سقوط أكثر من 0.9 متر، ضربة بجسم شديد)</span><span class="en">Severe mechanism (severe road crash, fall over 0.9 m (3 ft), high-impact object)</span></span></label>
+<label class="chk"><input type="checkbox" class="pm0"><span><span class="ar">لا يتصرف طبيعياً حسب الأهل</span><span class="en">Not acting normally per parent</span></span></label>
+</div><div id="p-old" style="display:none"><p><b><span class="ar">عالي الخطر</span><span class="en">High risk</span></b></p><label class="chk"><input type="checkbox" class="ph1"><span><span class="ar">GCS أقل من 15 أو تغيّر في الحالة العقلية</span><span class="en">GCS below 15 or altered mental status</span></span></label>
+<label class="chk"><input type="checkbox" class="ph1"><span><span class="ar">علامة على كسر قاعدة الجمجمة</span><span class="en">Signs of basilar skull fracture</span></span></label>
+<p><b><span class="ar">متوسط الخطر</span><span class="en">Intermediate risk</span></b></p><label class="chk"><input type="checkbox" class="pm1"><span><span class="ar">فقدان وعي</span><span class="en">History of loss of consciousness</span></span></label>
+<label class="chk"><input type="checkbox" class="pm1"><span><span class="ar">قيء</span><span class="en">History of vomiting</span></span></label>
+<label class="chk"><input type="checkbox" class="pm1"><span><span class="ar">صداع شديد</span><span class="en">Severe headache</span></span></label>
+<label class="chk"><input type="checkbox" class="pm1"><span><span class="ar">آلية إصابة شديدة (حادث مروري شديد، سقوط أكثر من 1.5 متر، ضربة بجسم شديد)</span><span class="en">Severe mechanism (severe road crash, fall over 1.5 m (5 ft), high-impact object)</span></span></label>
+</div><div id="p-out"></div><button class="btn" onclick="resetTool('t-pec')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+<section class="tool" id="t-cs"><div class="card"><h2>Canadian C-Spine Rule</h2><p class="sub"><span class="ar">للأطباء: إصابة رقبة عند مريض واعٍ ومستقر (GCS 15)، عمر 16 سنة فأكثر.</span><span class="en">For doctors: neck injury in an alert, stable patient (GCS 15), age 16 or older.</span></p><p><b><span class="ar">عوامل الخطر العالي (أي واحد = أشعة)</span><span class="en">High-risk factors (any one = imaging)</span></b></p><label class="chk"><input type="checkbox" class="sh"><span><span class="ar">العمر 65 سنة أو أكثر</span><span class="en">Age 65 or older</span></span></label>
+<label class="chk"><input type="checkbox" class="sh"><span><span class="ar">آلية إصابة خطرة (سقوط من ارتفاع متر أو 5 درجات، حمل محوري، حادث بسرعة عالية أو انقلاب أو قذف، مركبة ترفيهية، دراجة)</span><span class="en">Dangerous mechanism (fall from 1 m or 5 stairs, axial load, high-speed crash, rollover or ejection, motorised recreational vehicle, bicycle collision)</span></span></label>
+<label class="chk"><input type="checkbox" class="sh"><span><span class="ar">تنميل في الأطراف</span><span class="en">Paraesthesias in the extremities</span></span></label>
+<p><b><span class="ar">عوامل الخطر المنخفض (تسمح بفحص حركة الرقبة)</span><span class="en">Low-risk factors (allow range-of-motion testing)</span></b></p><label class="chk"><input type="checkbox" class="sl"><span><span class="ar">حادث مروري بسيط من الخلف</span><span class="en">Simple rear-end road crash</span></span></label>
+<label class="chk"><input type="checkbox" class="sl"><span><span class="ar">جلس في القسم</span><span class="en">Sitting position in the ED</span></span></label>
+<label class="chk"><input type="checkbox" class="sl"><span><span class="ar">مشى في أي وقت بعد الإصابة</span><span class="en">Ambulatory at any time</span></span></label>
+<label class="chk"><input type="checkbox" class="sl"><span><span class="ar">بدأ ألم الرقبة متأخراً</span><span class="en">Delayed onset of neck pain</span></span></label>
+<label class="chk"><input type="checkbox" class="sl"><span><span class="ar">لا يوجد ألم عند الضغط على منتصف الرقبة</span><span class="en">No midline cervical spine tenderness</span></span></label>
+<p><b><span class="ar">حركة الرقبة</span><span class="en">Range of motion</span></b></p><label class="chk"><input type="checkbox" class="sr"><span><span class="ar">يستطيع تدوير رقبته 45 درجة يميناً ويساراً</span><span class="en">Able to rotate the neck 45 degrees left and right</span></span></label>
+<div id="cs-out"></div><button class="btn" onclick="resetTool('t-cs')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+</main>
+<footer>Prepared by Dr. Musawa Ahmed Qaysi · Emergency Department · Samtah General Hospital · Draft for approval</footer>
+
+<script>
+var LANG="ar";
+var GROUPS=[["nurse","التمريض","Nursing",[["t-news","NEWS2"],["t-qsofa","qSOFA"],["t-gcs","GCS"],["t-si","Shock Index"],["t-fast","FAST"],["t-ank","Ottawa Ankle/Foot"],["t-knee","Ottawa Knee"]]],["doc","الأطباء","Doctors",[["t-heart","HEART"],["t-curb","CURB-65"],["t-wells","Wells PE"],["t-cchr","CT Head Rule"],["t-pec","PECARN"],["t-cs","C-Spine"]]]];
+var CUR="t-news";
+function $(i){return document.getElementById(i)}
+function num(i){var v=$(i).value;return v===""?null:parseFloat(v)}
+function T(a,e){return LANG==="ar"?a:e}
+function box(cls,html){return '<div class="res '+cls+'">'+html+'</div>'}
+function buildNav(){
+  var n=$("nav");n.innerHTML="";
+  GROUPS.forEach(function(g){var s=document.createElement("span");s.className="grp";s.textContent=T(g[1],g[2])+":";n.appendChild(s);
+    g[3].forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.id=t[0];b.onclick=function(){show(t[0])};n.appendChild(b)})});
+  show(CUR);
+}
+function show(id){
+  CUR=id;var secs=document.querySelectorAll(".tool");for(var i=0;i<secs.length;i++)secs[i].classList.toggle("on",secs[i].id===id);
+  var b=document.querySelectorAll("#nav button");for(var i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].dataset.id===id);
+}
+function setOptions(){var o=document.querySelectorAll("option[data-ar]");for(var i=0;i<o.length;i++)o[i].textContent=LANG==="ar"?o[i].dataset.ar:o[i].dataset.en}
+function toggleLang(){
+  LANG=LANG==="ar"?"en":"ar";
+  document.body.className=LANG;document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+  $("lang").textContent=LANG==="ar"?"English":"عربي";setOptions();buildNav();calcAll();
+}
+function resetTool(id){
+  var s=$(id);var i=s.querySelectorAll("input[type=number]");for(var k=0;k<i.length;k++)i[k].value="";
+  var c=s.querySelectorAll("input[type=checkbox]");for(var k=0;k<c.length;k++)c[k].checked=false;
+  var sel=s.querySelectorAll("select");for(var k=0;k<sel.length;k++)sel[k].selectedIndex=0;
+  calcAll();
+}
+/* NEWS2 */
+function newsRR(v){return v<=8?3:v<=11?1:v<=20?0:v<=24?2:3}
+function newsSpo(v,scale,o2){
+  if(scale==="1"){return v<=91?3:v<=93?2:v<=95?1:0}
+  if(v<=83)return 3;if(v<=85)return 2;if(v<=87)return 1;if(v<=92)return 0;
+  if(!o2)return 0;return v<=94?1:v<=96?2:3;
+}
+function newsSbp(v){return v<=90?3:v<=100?2:v<=110?1:v<=219?0:3}
+function newsHr(v){return v<=40?3:v<=50?1:v<=90?0:v<=110?1:v<=130?2:3}
+function newsTemp(v){return v<=35.0?3:v<=36.0?1:v<=38.0?0:v<=39.0?1:2}
+function calcNews(){
+  var rr=num("n-rr"),sp=num("n-spo"),sbp=num("n-sbp"),hr=num("n-hr"),t=num("n-temp");
+  var o2=$("n-o2").value==="1",cons=parseInt($("n-cons").value,10),scale=$("n-scale").value;
+  if([rr,sp,sbp,hr,t].some(function(x){return x===null||isNaN(x)})){$("n-out").innerHTML='<p class="sub">'+T("أدخل كل القياسات لحساب الدرجة.","Enter all measurements to calculate the score.")+'</p>';return}
+  var rows=[[T("التنفس","Resp. rate"),rr,newsRR(rr)],["SpO₂",sp,newsSpo(sp,scale,o2)],[T("الأكسجين","Oxygen"),o2?T("أكسجين","Oxygen"):T("هواء","Air"),o2?2:0],[T("الضغط","SBP"),sbp,newsSbp(sbp)],[T("النبض","Pulse"),hr,newsHr(hr)],[T("الوعي","Consciousness"),cons?T("اضطراب","Altered"):"Alert",cons],[T("الحرارة","Temp"),t,newsTemp(t)]];
+  var total=0,red=false;rows.forEach(function(r){total+=r[2];if(r[2]===3)red=true});
+  var cls,act,lvl;
+  if(total>=7){cls="high";lvl=T("خطر عالٍ (High)","High risk");act=T("أبلغ الطبيب فوراً: استجابة طارئة ومراقبة مستمرة.","Tell the doctor now: emergency response and continuous monitoring.")}
+  else if(total>=5){cls="mid";lvl=T("خطر متوسط (Medium)","Medium risk");act=T("أبلغ الطبيب فوراً: تقييم عاجل، وفكّر بمسار الإنتان إذا يُشتبه بعدوى.","Tell the doctor now: urgent review, and think of the sepsis pathway if infection is suspected.")}
+  else if(red){cls="mid";lvl=T("منخفض–متوسط: علامة واحدة بدرجة 3","Low to medium: one parameter scoring 3");act=T("أبلغ الطبيب: مراجعة عاجلة لهذه العلامة.","Tell the doctor: urgent review for that parameter.")}
+  else if(total>=1){cls="low";lvl=T("خطر منخفض (Low)","Low risk");act=T("مراقبة وإعادة قياس حسب بروتوكول القسم.","Monitor and repeat per department protocol.")}
+  else{cls="low";lvl=T("خطر منخفض (0)","Low risk (0)");act=T("مراقبة روتينية حسب البروتوكول.","Routine monitoring per protocol.")}
+  var tb='<table><tr><th>'+T("العلامة","Parameter")+'</th><th>'+T("القيمة","Value")+'</th><th>'+T("الدرجة","Score")+'</th></tr>';
+  rows.forEach(function(r){tb+='<tr class="s'+r[2]+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'});tb+='</table>';
+  $("n-out").innerHTML=box(cls,'<div class="big">NEWS2 = '+total+'</div><div>'+lvl+'</div><div class="act">'+act+'</div>')+tb;
+}
+function count(sel){var c=document.querySelectorAll(sel),n=0;for(var i=0;i<c.length;i++)if(c[i].checked)n++;return n}
+function calcQ(){
+  var n=count("#t-qsofa .q"),cls=n>=2?"high":n===1?"mid":"low";
+  var act=n>=2?T("إيجابي: خطر مرتفع. أبلغ الطبيب فوراً وابدأ مسار الإنتان.","Positive: high risk. Tell the doctor now and start the sepsis pathway."):n===1?T("درجة 1: راقب وأعد التقييم وقيّم بـ NEWS2.","Score 1: monitor, reassess and use NEWS2."):T("درجة 0: لا ينفي الإنتان، قيّم بـ NEWS2.","Score 0: does not rule out sepsis, use NEWS2.");
+  $("q-out").innerHTML=box(cls,'<div class="big">qSOFA = '+n+' / 3</div><div class="act">'+act+'</div>');
+}
+function calcG(){
+  var e=+$("g-e").value,v=+$("g-v").value,m=+$("g-m").value,t=e+v+m;
+  var cls=t<=8?"high":t<=12?"mid":"low",lvl=t<=8?T("شديد (≤ 8)","Severe (≤ 8)"):t<=12?T("متوسط (9–12)","Moderate (9–12)"):T("خفيف (13–15)","Mild (13–15)");
+  var act=t<=8?T("أبلغ الطبيب فوراً: خطر على مجرى الهواء.","Tell the doctor now: airway at risk."):t<=12?T("أبلغ الطبيب وراقب الوعي باستمرار.","Tell the doctor and monitor consciousness continuously."):T("راقب وأعد التقييم.","Monitor and reassess.");
+  $("g-out").innerHTML=box(cls,'<div class="big">GCS = '+t+' (E'+e+' V'+v+' M'+m+')</div><div>'+lvl+'</div><div class="act">'+act+'</div>');
+}
+function calcSI(){
+  var hr=num("s-hr"),sbp=num("s-sbp");
+  if(hr===null||sbp===null||isNaN(hr)||isNaN(sbp)||sbp<=0){$("s-out").innerHTML='<p class="sub">'+T("أدخل النبض والضغط.","Enter heart rate and blood pressure.")+'</p>';return}
+  var si=hr/sbp,cls=si>=0.9?"high":si>=0.7?"mid":"low";
+  var act=si>=0.9?T("مرتفع: خطر صدمة، أبلغ الطبيب فوراً.","Raised: risk of shock, tell the doctor now."):si>=0.7?T("حدّي: أعد القياس وراقب.","Borderline: repeat and monitor."):T("ضمن الطبيعي.","Within normal range.");
+  $("s-out").innerHTML=box(cls,'<div class="big">'+si.toFixed(2)+'</div><div class="act">'+act+'</div>');
+}
+function calcF(){
+  var n=count("#t-fast .f");
+  if(n>0)$("f-out").innerHTML=box("high",'<div class="big">'+T("FAST إيجابي","FAST positive")+'</div><div class="act">'+T("فعّل كود الجلطة فوراً حسب مسار تجمع جازان، نبّه طبيب الطوارئ وفريق الجلطة، سجّل آخر وقت كان فيه المريض طبيعياً، وافحص سكر الدم.","Activate Code Stroke now per the Jazan Cluster pathway, alert the ED physician and stroke team, record the last-known-well time and check glucose.")+'</div>');
+  else $("f-out").innerHTML=box("low",'<div class="big">'+T("FAST سلبي","FAST negative")+'</div><div>'+T("إذا في أعراض عصبية أخرى، أبلغ الطبيب.","If there are other neurological symptoms, tell the doctor.")+'</div>');
+}
+function calcA(){
+  var m=$("a-main").checked,fm=$("f-main").checked,an=count("#t-ank .a")>0,bn=count("#t-ank .b")>0,out=[];
+  if(m&&an)out.push(T("أشعة الكاحل مطلوبة","Ankle X-ray needed"));
+  if(fm&&bn)out.push(T("أشعة القدم مطلوبة","Foot X-ray needed"));
+  if(out.length)$("a-out").innerHTML=box("mid",'<div class="big">'+out.join(" + ")+'</div><div class="act">'+T("ابدأ الأشعة حسب بروتوكول المستشفى وأبلغ الطبيب.","Start the X-ray per hospital protocol and tell the doctor.")+'</div>');
+  else if(m||fm||an||bn)$("a-out").innerHTML=box("low",'<div class="big">'+T("الأشعة غير مطلوبة حسب القاعدة","X-ray not indicated by the rule")+'</div><div>'+T("القاعدة لا تغني عن تقدير الطبيب، ولا تنطبق مع الحمل أو التسمم أو الإصابات المتعددة.","The rule does not replace the doctor's judgement and does not apply in pregnancy, intoxication or multiple injuries.")+'</div>');
+  else $("a-out").innerHTML="";
+}
+function calcK(){
+  var n=count("#t-knee .k");
+  if(n>0)$("k-out").innerHTML=box("mid",'<div class="big">'+T("أشعة الركبة مطلوبة","Knee X-ray needed")+'</div><div class="act">'+T("ابدأ الأشعة حسب بروتوكول المستشفى وأبلغ الطبيب.","Start the X-ray per hospital protocol and tell the doctor.")+'</div>');
+  else $("k-out").innerHTML=box("low",'<div class="big">'+T("الأشعة غير مطلوبة حسب القاعدة","X-ray not indicated by the rule")+'</div><div>'+T("إذا الإصابة شديدة أو في شك بكسر، أبلغ الطبيب.","If the injury is severe or a fracture is suspected, tell the doctor.")+'</div>');
+}
+function calcH(){
+  var t=+$("h-h").value+ +$("h-e").value+ +$("h-a").value+ +$("h-r").value+ +$("h-t").value;
+  var cls=t>=7?"high":t>=4?"mid":"low";
+  var lvl=t>=7?T("خطر عالٍ (7–10)","High risk (7–10)"):t>=4?T("خطر متوسط (4–6)","Moderate risk (4–6)"):T("خطر منخفض (0–3)","Low risk (0–3)");
+  var act=t>=7?T("خطر مرتفع للأحداث القلبية: مسار متقدم وفق تقدير الطبيب.","High risk of cardiac events: advanced pathway at the doctor's judgement."):t>=4?T("خطر متوسط: مراقبة وفحوصات متكررة وفق تقدير الطبيب.","Moderate risk: observation and serial testing at the doctor's judgement."):T("خطر منخفض: قد يُناسب الخروج وفق تقدير الطبيب.","Low risk: discharge may be suitable at the doctor's judgement.");
+  $("h-out").innerHTML=box(cls,'<div class="big">HEART = '+t+' / 10</div><div>'+lvl+'</div><div class="act">'+act+'</div>');
+}
+function calcC(){
+  var n=count("#t-curb .c"),cls=n>=3?"high":n===2?"mid":"low";
+  var lvl=n>=3?T("شديد (3–5)","Severe (3–5)"):n===2?T("متوسط (2)","Moderate (2)"):T("منخفض (0–1)","Low (0–1)");
+  var act=n>=3?T("التنويم مع النظر في العناية المركزة.","Admit and consider intensive care."):n===2?T("يُنظر في التنويم.","Consider admission."):T("قد يُعالج في العيادة الخارجية وفق تقدير الطبيب.","May be treated as an outpatient at the doctor's judgement.");
+  $("c-out").innerHTML=box(cls,'<div class="big">CURB-65 = '+n+' / 5</div><div>'+lvl+'</div><div class="act">'+act+'</div>');
+}
+function calcW(){
+  var c=document.querySelectorAll("#t-wells .w"),s=0;for(var i=0;i<c.length;i++)if(c[i].checked)s+=parseFloat(c[i].dataset.p);
+  var likely=s>4,cls=likely?"high":"low";
+  var act=likely?T("احتمال مرتفع (> 4): تصوير مباشر حسب تقدير الطبيب.","PE likely (> 4): imaging at the doctor's direction."):T("احتمال منخفض (≤ 4): يُنظر في D-dimer.","PE unlikely (≤ 4): consider D-dimer.");
+  $("w-out").innerHTML=box(cls,'<div class="big">Wells = '+s+'</div><div class="act">'+act+'</div>');
+}
+
+function calcCH(){
+  var hi=count("#t-cchr .ch"),me=count("#t-cchr .cm"),any=count("#t-cchr input[type=checkbox]");
+  if(hi>0)$("ch-out").innerHTML=box("high",'<div class="big">'+T("CT رأس مطلوب (خطر عالٍ)","CT head indicated (high risk)")+'</div><div class="act">'+T("خطر الحاجة لتدخل جراحي عصبي: أبلغ الطبيب فوراً.","Risk of needing neurosurgical intervention: tell the doctor now.")+'</div>');
+  else if(me>0)$("ch-out").innerHTML=box("mid",'<div class="big">'+T("CT رأس مطلوب (خطر متوسط)","CT head indicated (medium risk)")+'</div><div class="act">'+T("خطر إصابة دماغية في الأشعة: أبلغ الطبيب.","Risk of brain injury on CT: tell the doctor.")+'</div>');
+  else if(any===0)$("ch-out").innerHTML="";
+  else $("ch-out").innerHTML="";
+  if(hi===0&&me===0)$("ch-out").innerHTML=box("low",'<div class="big">'+T("CT غير مطلوب حسب القاعدة","CT not required by the rule")+'</div><div>'+T("القاعدة لا تغني عن تقدير الطبيب.","The rule does not replace the doctor's judgement.")+'</div>');
+}
+function calcP(){
+  var old=$("p-age").value==="1";
+  $("p-young").style.display=old?"none":"block";$("p-old").style.display=old?"block":"none";
+  var hi=count(old?"#p-old .ph1":"#p-young .ph0"),me=count(old?"#p-old .pm1":"#p-young .pm0");
+  if(hi>0)$("p-out").innerHTML=box("high",'<div class="big">'+T("CT مُوصى به (خطر عالٍ)","CT recommended (high risk)")+'</div><div class="act">'+T("أبلغ الطبيب فوراً.","Tell the doctor now.")+'</div>');
+  else if(me>0)$("p-out").innerHTML=box("mid",'<div class="big">'+T("خطر متوسط: مراقبة أو CT","Intermediate risk: observation or CT")+'</div><div class="act">'+T("القرار للطبيب: تطور الأعراض، أكثر من علامة، العمر أقل من 3 أشهر، رغبة الأهل.","Doctor's decision: worsening symptoms, multiple findings, age under 3 months, parental preference.")+'</div>');
+  else $("p-out").innerHTML=box("low",'<div class="big">'+T("CT غير مُوصى به حسب القاعدة","CT not recommended by the rule")+'</div><div>'+T("القاعدة لا تغني عن تقدير الطبيب.","The rule does not replace the doctor's judgement.")+'</div>');
+}
+function calcCS(){
+  var hi=count("#t-cs .sh"),lo=count("#t-cs .sl"),rot=count("#t-cs .sr")>0,any=count("#t-cs input[type=checkbox]");
+  if(any===0){$("cs-out").innerHTML="";return}
+  var need=hi>0||lo===0||!rot;
+  var why=hi>0?T("عامل خطر عالٍ","a high-risk factor"):lo===0?T("لا يوجد عامل خطر منخفض يسمح بفحص الحركة","no low-risk factor allows range-of-motion testing"):T("لا يستطيع تدوير الرقبة 45 درجة","unable to rotate the neck 45 degrees");
+  if(need)$("cs-out").innerHTML=box("mid",'<div class="big">'+T("أشعة الرقبة مطلوبة","Cervical imaging indicated")+'</div><div class="act">'+T("السبب: ","Reason: ")+why+'. '+T("ثبّت الرقبة وأبلغ الطبيب.","Immobilise the neck and tell the doctor.")+'</div>');
+  else $("cs-out").innerHTML=box("low",'<div class="big">'+T("الأشعة غير مطلوبة حسب القاعدة","Imaging not required by the rule")+'</div><div>'+T("القاعدة لا تغني عن تقدير الطبيب.","The rule does not replace the doctor's judgement.")+'</div>');
+}
+function calcAll(){calcCH();calcP();calcCS();calcNews();calcQ();calcG();calcSI();calcF();calcA();calcK();calcH();calcC();calcW()}
+document.addEventListener("input",calcAll);document.addEventListener("change",calcAll);
+setOptions();buildNav();calcAll();
+</script></body></html>
