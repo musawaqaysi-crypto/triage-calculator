@@ -12,7 +12,7 @@ header .brand{font-size:12.5px;letter-spacing:.3px;opacity:.92;margin-bottom:2px
 header h1{margin:0;font-size:21px}header p{margin:3px 0 0;font-size:13px;opacity:.92}
 header .star{position:absolute;inset-inline-start:-34px;top:-30px;width:150px;height:150px;opacity:.13;pointer-events:none}
 header>div,header>button{position:relative;z-index:1}
-#lang{flex:none;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;border-radius:18px;padding:6px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+#back,#lang{flex:none;border:1.5px solid #fff;background:rgba(255,255,255,.12);color:#fff;border-radius:18px;padding:6px 14px;font-size:14px;font-family:inherit;cursor:pointer}
 nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;align-items:center}
 nav button{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
 nav button.on{background:var(--azure);color:#fff;border-color:var(--azure)}nav button{border-color:#bcd7ee;background:var(--sky)}
@@ -41,10 +41,11 @@ footer{text-align:center;color:var(--navy);font-size:12.5px;padding:14px 12px 24
 .tool{display:none}.tool.on{display:block}
 .tests{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}.tests h4{margin:6px 0 2px;font-size:14px;color:var(--navy)}.tests ul{margin:0;padding-inline-start:20px}.tests small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
 .sig{display:block;font-family:"Great Vibes","Brush Script MT",cursive;font-size:42px;line-height:1.2;margin-top:6px;background:linear-gradient(90deg,#16406f,#3b92d4);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.hbtns{display:flex;gap:8px;position:relative;z-index:1;flex:none}
 </style></head><body class="ar">
 <header><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#fff"><path transform="rotate(0)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(72)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(144)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(216)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(288)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/></g></svg><div><div class="brand"><span class="ar">مستشفى صامطة العام</span><span class="en">Samtah General Hospital</span></div><h1><span class="ar">حاسبة صامطة السريرية</span><span class="en">Samtah Clinical Calculator</span></h1>
 <p><span class="ar">عيادة فرز الطوارئ · لا تُخزَّن أي بيانات</span><span class="en">Emergency Triage Clinic · no data is stored</span></p></div>
-<button id="lang" onclick="toggleLang()">English</button></header>
+<div class="hbtns"><button id="back" onclick="goBack()"><span class="ar">رجوع</span><span class="en">Back</span></button><button id="lang" onclick="toggleLang()">English</button></div></header>
 <nav id="nav"></nav>
 <main>
 <div class="warn"><span class="ar">أداة مساعدة للقرار، لا تغني عن الحكم السريري ولا تستبدل بروتوكولات المستشفى ومسارات التجمع. لا تُدخل اسم المريض أو رقمه.</span><span class="en">Decision support only. It does not replace clinical judgement, hospital protocols or the cluster pathways. Do not enter the patient's name or ID.</span></div>
@@ -197,6 +198,11 @@ function show(id){
   var b=document.querySelectorAll("#nav button");for(var i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].dataset.id===id);
 }
 function setOptions(){var o=document.querySelectorAll("option[data-ar]");for(var i=0;i<o.length;i++)o[i].textContent=LANG==="ar"?o[i].dataset.ar:o[i].dataset.en}
+function goBack(){
+  var home="https://drmusawa.com/ed/"+(LANG==="en"?"en/":"");
+  try{ if(document.referrer && history.length>1){history.back();return} }catch(e){}
+  location.href=home;
+}
 function toggleLang(){
   LANG=LANG==="ar"?"en":"ar";
   document.body.className=LANG;document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
