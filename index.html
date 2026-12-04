@@ -167,12 +167,14 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:0 12px 24px}
 <label class="chk"><input type="checkbox" class="sl"><span><span class="ar">لا يوجد ألم عند الضغط على منتصف الرقبة</span><span class="en">No midline cervical spine tenderness</span></span></label>
 <p><b><span class="ar">حركة الرقبة</span><span class="en">Range of motion</span></b></p><label class="chk"><input type="checkbox" class="sr"><span><span class="ar">يستطيع تدوير رقبته 45 درجة يميناً ويساراً</span><span class="en">Able to rotate the neck 45 degrees left and right</span></span></label>
 <div id="cs-out"></div><button class="btn" onclick="resetTool('t-cs')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+<section class="tool" id="t-cds"><div class="card"><h2>Clinical Dehydration Scale</h2><p class="sub"><span class="ar">جفاف الأطفال (من شهر إلى 5 سنوات) مع التهاب معدة وأمعاء. 4 علامات من 0 إلى 2.</span><span class="en">Paediatric dehydration (1 month to 5 years) with gastroenteritis. Four signs scored 0 to 2.</span></p><div class="grid"><div><label><span class="ar">المظهر العام</span><span class="en">General appearance</span></label><select id="d-a"><option value="0" data-ar="0 طبيعي" data-en="0 Normal"></option><option value="1" data-ar="1 عطشان، قلق، خامل لكن يتهيج عند اللمس" data-en="1 Thirsty, restless or lethargic but irritable when touched"></option><option value="2" data-ar="2 نعسان، رخو، بارد، متعرق أو غائب الوعي" data-en="2 Drowsy, limp, cold, sweaty or comatose"></option></select></div><div><label><span class="ar">العينان</span><span class="en">Eyes</span></label><select id="d-e"><option value="0" data-ar="0 طبيعيتان" data-en="0 Normal"></option><option value="1" data-ar="1 غائرتان قليلاً" data-en="1 Slightly sunken"></option><option value="2" data-ar="2 غائرتان جداً" data-en="2 Very sunken"></option></select></div><div><label><span class="ar">الأغشية المخاطية</span><span class="en">Mucous membranes</span></label><select id="d-m"><option value="0" data-ar="0 رطبة" data-en="0 Moist"></option><option value="1" data-ar="1 لزجة أو جافة قليلاً" data-en="1 Sticky or slightly dry"></option><option value="2" data-ar="2 جافة" data-en="2 Dry"></option></select></div><div><label><span class="ar">الدموع</span><span class="en">Tears</span></label><select id="d-t"><option value="0" data-ar="0 موجودة" data-en="0 Present"></option><option value="1" data-ar="1 قليلة" data-en="1 Decreased"></option><option value="2" data-ar="2 غائبة" data-en="2 Absent"></option></select></div></div><div id="d-out"></div></div></section>
+<section class="tool" id="t-dka"><div class="card"><h2>DKA</h2><p class="sub"><span class="ar">للأطباء: تصنيف شدة الحماض الكيتوني والحسابات المرتبطة. اتبع بروتوكول القسم للعلاج.</span><span class="en">For doctors: DKA severity classification and related calculations. Follow the department protocol for treatment.</span></p><div class="grid"><div><label><span class="ar">الفئة</span><span class="en">Group</span></label><select id="k-pop"><option value="0" data-ar="بالغ (ADA)" data-en="Adult (ADA)"></option><option value="1" data-ar="طفل (ISPAD)" data-en="Child (ISPAD)"></option></select></div><div><label><span class="ar">وحدة السكر</span><span class="en">Glucose unit</span></label><select id="k-gu"><option value="1" data-ar="mmol/L" data-en="mmol/L"></option><option value="0" data-ar="mg/dL" data-en="mg/dL"></option></select></div><div><label><span class="ar">السكر</span><span class="en">Glucose</span></label><input type="number" id="k-glu" inputmode="decimal" step="0.1"></div><div><label>pH</label><input type="number" id="k-ph" inputmode="decimal" step="0.01"></div><div><label><span class="ar">البيكربونات (mmol/L)</span><span class="en">Bicarbonate (mmol/L)</span></label><input type="number" id="k-hco" inputmode="decimal"></div><div><label><span class="ar">الصوديوم (mmol/L)</span><span class="en">Sodium (mmol/L)</span></label><input type="number" id="k-na" inputmode="decimal"></div><div><label><span class="ar">الكلورايد (mmol/L)</span><span class="en">Chloride (mmol/L)</span></label><input type="number" id="k-cl" inputmode="decimal"></div><div><label><span class="ar">البوتاسيوم (mmol/L)</span><span class="en">Potassium (mmol/L)</span></label><input type="number" id="k-k" inputmode="decimal" step="0.1"></div><div><label><span class="ar">الكيتونات</span><span class="en">Ketones</span></label><select id="k-ket"><option value="0" data-ar="غير موجودة" data-en="Not present"></option><option value="1" data-ar="موجودة (بول موجب أو β-OHB ≥ 3)" data-en="Present (urine positive or β-OHB ≥ 3)"></option></select></div><div><label><span class="ar">الحالة العقلية</span><span class="en">Mental status</span></label><select id="k-ms"><option value="0" data-ar="واعٍ" data-en="Alert"></option><option value="1" data-ar="نعسان" data-en="Drowsy"></option><option value="2" data-ar="ذهول أو غيبوبة" data-en="Stupor or coma"></option></select></div></div><div id="dk-out"></div><button class="btn" onclick="resetTool('t-dka')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
 </main>
 <footer>Prepared by Dr. Musawa Ahmed Qaysi · Emergency Department · Samtah General Hospital · Draft for approval</footer>
 
 <script>
 var LANG="ar";
-var GROUPS=[["nurse","التمريض","Nursing",[["t-news","NEWS2"],["t-qsofa","qSOFA"],["t-gcs","GCS"],["t-si","Shock Index"],["t-fast","FAST"],["t-ank","Ottawa Ankle/Foot"],["t-knee","Ottawa Knee"]]],["doc","الأطباء","Doctors",[["t-heart","HEART"],["t-curb","CURB-65"],["t-wells","Wells PE"],["t-cchr","CT Head Rule"],["t-pec","PECARN"],["t-cs","C-Spine"]]]];
+var GROUPS=[["nurse","التمريض","Nursing",[["t-news","NEWS2"],["t-qsofa","qSOFA"],["t-gcs","GCS"],["t-si","Shock Index"],["t-fast","FAST"],["t-cds","Dehydration (CDS)"],["t-ank","Ottawa Ankle/Foot"],["t-knee","Ottawa Knee"]]],["doc","الأطباء","Doctors",[["t-dka","DKA"],["t-heart","HEART"],["t-curb","CURB-65"],["t-wells","Wells PE"],["t-cchr","CT Head Rule"],["t-pec","PECARN"],["t-cs","C-Spine"]]]];
 var CUR="t-news";
 function $(i){return document.getElementById(i)}
 function num(i){var v=$(i).value;return v===""?null:parseFloat(v)}
@@ -307,7 +309,40 @@ function calcCS(){
   if(need)$("cs-out").innerHTML=box("mid",'<div class="big">'+T("أشعة الرقبة مطلوبة","Cervical imaging indicated")+'</div><div class="act">'+T("السبب: ","Reason: ")+why+'. '+T("ثبّت الرقبة وأبلغ الطبيب.","Immobilise the neck and tell the doctor.")+'</div>');
   else $("cs-out").innerHTML=box("low",'<div class="big">'+T("الأشعة غير مطلوبة حسب القاعدة","Imaging not required by the rule")+'</div><div>'+T("القاعدة لا تغني عن تقدير الطبيب.","The rule does not replace the doctor's judgement.")+'</div>');
 }
-function calcAll(){calcCH();calcP();calcCS();calcNews();calcQ();calcG();calcSI();calcF();calcA();calcK();calcH();calcC();calcW()}
+
+function calcCDS(){
+  var t=+$("d-a").value+ +$("d-e").value+ +$("d-m").value+ +$("d-t").value;
+  var cls=t>=5?"high":t>=1?"mid":"low";
+  var lvl=t>=5?T("جفاف متوسط إلى شديد (5–8)","Moderate to severe dehydration (5–8)"):t>=1?T("جفاف خفيف إلى متوسط (1–4)","Some dehydration (1–4)"):T("لا جفاف (0)","No dehydration (0)");
+  var act=t>=5?T("أبلغ الطبيب فوراً: يحتاج تعويض سوائل عاجل غالباً وريدياً.","Tell the doctor now: likely needs urgent fluid replacement, often intravenous."):t>=1?T("أبلغ الطبيب: محلول الإماهة الفموي (ORS) وإعادة التقييم.","Tell the doctor: oral rehydration (ORS) and reassessment."):T("لا يحتاج تعويضاً، شجّع الشرب.","No replacement needed; encourage drinking.");
+  $("d-out").innerHTML=box(cls,'<div class="big">CDS = '+t+' / 8</div><div>'+lvl+'</div><div class="act">'+act+'</div>');
+}
+function calcDKA(){
+  var glu=num("k-glu"),ph=num("k-ph"),hco=num("k-hco"),na=num("k-na"),cl=num("k-cl"),k=num("k-k");
+  var ked=$("k-ket").value==="1",ms=+$("k-ms").value,child=$("k-pop").value==="1",mmol=$("k-gu").value==="1";
+  if(glu===null||ph===null||hco===null||isNaN(glu)||isNaN(ph)||isNaN(hco)){$("dk-out").innerHTML='<p class="sub">'+T("أدخل السكر وpH والبيكربونات على الأقل.","Enter at least glucose, pH and bicarbonate.")+'</p>';return}
+  var gMm=mmol?glu:glu/18.016, gMg=mmol?glu*18.016:glu;
+  var acid=child?(ph<7.3||hco<18):(ph<7.3||hco<18);
+  var dx=(gMg>=200||false)&&ked&&acid;
+  var sev=0;
+  if(child){sev=(ph<7.1||hco<5)?3:(ph<7.2||hco<10)?2:1}
+  else{sev=(ph<7.0||hco<10)?3:(ph<7.25||hco<15)?2:1}
+  if(!child){if(ms===2)sev=3;else if(ms===1&&sev<2)sev=2}
+  var names=[null,T("خفيف","Mild"),T("متوسط","Moderate"),T("شديد","Severe")];
+  var cls=!dx?"mid":sev===3?"high":sev===2?"mid":"low";
+  var head=dx?'<div class="big">DKA: '+names[sev]+'</div>':'<div class="big">'+T("لا يحقق معايير DKA كاملة","Does not meet full DKA criteria")+'</div><div>'+T("المعايير: سكر ≥ 11 mmol/L (200 mg/dL)، كيتونات، وحماض (pH < 7.3 أو بيكربونات < 18).","Criteria: glucose ≥ 11 mmol/L (200 mg/dL), ketones and acidosis (pH < 7.3 or bicarbonate < 18).")+'</div>';
+  var rows=[];
+  if(na!==null&&!isNaN(na)){var cn=na+1.6*((gMg-100)/100);rows.push([T("الصوديوم المصحَّح","Corrected sodium"),cn.toFixed(0)+" mmol/L"]);
+    var osm=2*na+gMm;rows.push([T("الأسمولية الفعّالة","Effective osmolality"),osm.toFixed(0)+" mOsm/kg"]);
+    if(cl!==null&&!isNaN(cl)){var ag=na-cl-hco;rows.push([T("فجوة الأنيون","Anion gap"),ag.toFixed(0)+(ag>12?" ("+T("مرتفعة","raised")+")":"")])}
+    if(gMg>=600&&osm>=320)rows.push([T("تنبيه","Alert"),T("سمات HHS متداخلة: أبلغ الطبيب","Overlapping HHS features: tell the doctor")]);
+  }
+  var kmsg="";
+  if(k!==null&&!isNaN(k)){kmsg=k<3.3?T("البوتاسيوم أقل من 3.3: لا تبدأ الأنسولين قبل تصحيحه (حسب الطبيب).","Potassium below 3.3: do not start insulin until corrected (per the doctor)."):k>5.2?T("البوتاسيوم أعلى من 5.2: لا بوتاسيوم في المحلول وراقبه كل ساعة.","Potassium above 5.2: no potassium in fluids and check hourly."):T("البوتاسيوم 3.3–5.2: يُضاف بوتاسيوم حسب البروتوكول.","Potassium 3.3–5.2: add potassium per protocol.");rows.push(["K⁺",k+" mmol/L"])}
+  var tb='<table>';rows.forEach(function(r){tb+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'});tb+='</table>';
+  $("dk-out").innerHTML=box(cls,head+(kmsg?'<div class="act">'+kmsg+'</div>':'')+(rows.length?tb:'')+'<div style="margin-top:6px;font-size:13px">'+T("التصنيف: ADA للبالغين وISPAD للأطفال. العلاج حسب بروتوكول القسم.","Classification: ADA for adults, ISPAD for children. Treatment per the department protocol.")+'</div>');
+}
+function calcAll(){calcCDS();calcDKA();calcCH();calcP();calcCS();calcNews();calcQ();calcG();calcSI();calcF();calcA();calcK();calcH();calcC();calcW()}
 document.addEventListener("input",calcAll);document.addEventListener("change",calcAll);
 setOptions();buildNav();calcAll();
 </script></body></html>
