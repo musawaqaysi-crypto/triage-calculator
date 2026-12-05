@@ -42,6 +42,11 @@ footer{text-align:center;color:var(--navy);font-size:12.5px;padding:14px 12px 24
 .tests{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}.tests h4{margin:6px 0 2px;font-size:14px;color:var(--navy)}.tests ul{margin:0;padding-inline-start:20px}.tests small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
 .sig{display:block;font-family:"Great Vibes","Brush Script MT",cursive;font-size:42px;line-height:1.2;margin-top:6px;background:linear-gradient(90deg,#16406f,#3b92d4);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
 .hbtns{display:flex;gap:8px;position:relative;z-index:1;flex:none}
+.dchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.dchips button{border:1.5px solid var(--azure);background:#fff;color:var(--navy);border-radius:20px;padding:8px 14px;font-size:15px;font-family:inherit;cursor:pointer}.dchips button.on{background:var(--azure);color:#fff}
+.dgrp{margin:10px 0 4px;font-weight:700;color:var(--navy);font-size:14px}.dlv{flex:none;min-width:30px;text-align:center;border-radius:6px;font-weight:700;font-size:13px;padding:1px 6px;color:#fff;margin-inline-end:2px}
+.dlv.l1{background:#c62828}.dlv.l2{background:#e8590c}.dlv.l3{background:#f2b705;color:#3a2a00}.dlv.l4{background:#1b7f4b}.dlv.l5{background:#1f5fa8}
+.dres{margin-top:12px;border-radius:12px;border:3px solid;padding:12px}.dres.l1{border-color:#c62828;background:#fdecec}.dres.l2{border-color:#e8590c;background:#fff0e6}.dres.l3{border-color:#f2b705;background:#fff9e0}.dres.l4{border-color:#1b7f4b;background:#e7f6ee}.dres.l5{border-color:#1f5fa8;background:#e8f0fb}
+.dres .big{font-size:26px;font-weight:700}.dres h4{margin:10px 0 2px;font-size:14px;color:var(--navy)}.dres ul{margin:0;padding-inline-start:20px;font-size:14px}.dres .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 </style></head><body class="ar">
 <header><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#fff"><path transform="rotate(0)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(72)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(144)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(216)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/><path transform="rotate(288)" d="M0,-44 C16,-26 16,-8 0,0 C-16,-8 -16,-26 0,-44Z"/></g></svg><div><div class="brand"><span class="ar">مستشفى صامطة العام</span><span class="en">Samtah General Hospital</span></div><h1><span class="ar">حاسبة صامطة السريرية</span><span class="en">Samtah Clinical Calculator</span></h1>
 <p><span class="ar">عيادة فرز الطوارئ · لا تُخزَّن أي بيانات</span><span class="en">Emergency Triage Clinic · no data is stored</span></p></div>
@@ -175,13 +180,19 @@ footer{text-align:center;color:var(--navy);font-size:12.5px;padding:14px 12px 24
 <div id="cs-out"></div><button class="btn" onclick="resetTool('t-cs')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
 <section class="tool" id="t-cds"><div class="card"><h2>Clinical Dehydration Scale</h2><p class="sub"><span class="ar">جفاف الأطفال (من شهر إلى 5 سنوات) مع التهاب معدة وأمعاء. 4 علامات من 0 إلى 2.</span><span class="en">Paediatric dehydration (1 month to 5 years) with gastroenteritis. Four signs scored 0 to 2.</span></p><div class="grid"><div><label><span class="ar">المظهر العام</span><span class="en">General appearance</span></label><select id="d-a"><option value="0" data-ar="0 طبيعي" data-en="0 Normal"></option><option value="1" data-ar="1 عطشان، قلق، خامل لكن يتهيج عند اللمس" data-en="1 Thirsty, restless or lethargic but irritable when touched"></option><option value="2" data-ar="2 نعسان، رخو، بارد، متعرق أو غائب الوعي" data-en="2 Drowsy, limp, cold, sweaty or comatose"></option></select></div><div><label><span class="ar">العينان</span><span class="en">Eyes</span></label><select id="d-e"><option value="0" data-ar="0 طبيعيتان" data-en="0 Normal"></option><option value="1" data-ar="1 غائرتان قليلاً" data-en="1 Slightly sunken"></option><option value="2" data-ar="2 غائرتان جداً" data-en="2 Very sunken"></option></select></div><div><label><span class="ar">الأغشية المخاطية</span><span class="en">Mucous membranes</span></label><select id="d-m"><option value="0" data-ar="0 رطبة" data-en="0 Moist"></option><option value="1" data-ar="1 لزجة أو جافة قليلاً" data-en="1 Sticky or slightly dry"></option><option value="2" data-ar="2 جافة" data-en="2 Dry"></option></select></div><div><label><span class="ar">الدموع</span><span class="en">Tears</span></label><select id="d-t"><option value="0" data-ar="0 موجودة" data-en="0 Present"></option><option value="1" data-ar="1 قليلة" data-en="1 Decreased"></option><option value="2" data-ar="2 غائبة" data-en="2 Absent"></option></select></div></div><div id="d-out"></div></div></section>
 <section class="tool" id="t-dka"><div class="card"><h2>DKA</h2><p class="sub"><span class="ar">للأطباء: تصنيف شدة الحماض الكيتوني والحسابات المرتبطة. اتبع بروتوكول القسم للعلاج.</span><span class="en">For doctors: DKA severity classification and related calculations. Follow the department protocol for treatment.</span></p><div class="grid"><div><label><span class="ar">الفئة</span><span class="en">Group</span></label><select id="k-pop"><option value="0" data-ar="بالغ (ADA)" data-en="Adult (ADA)"></option><option value="1" data-ar="طفل (ISPAD)" data-en="Child (ISPAD)"></option></select></div><div><label><span class="ar">وحدة السكر</span><span class="en">Glucose unit</span></label><select id="k-gu"><option value="1" data-ar="mmol/L" data-en="mmol/L"></option><option value="0" data-ar="mg/dL" data-en="mg/dL"></option></select></div><div><label><span class="ar">السكر</span><span class="en">Glucose</span></label><input type="number" id="k-glu" inputmode="decimal" step="0.1"></div><div><label>pH</label><input type="number" id="k-ph" inputmode="decimal" step="0.01"></div><div><label><span class="ar">البيكربونات (mmol/L)</span><span class="en">Bicarbonate (mmol/L)</span></label><input type="number" id="k-hco" inputmode="decimal"></div><div><label><span class="ar">الصوديوم (mmol/L)</span><span class="en">Sodium (mmol/L)</span></label><input type="number" id="k-na" inputmode="decimal"></div><div><label><span class="ar">الكلورايد (mmol/L)</span><span class="en">Chloride (mmol/L)</span></label><input type="number" id="k-cl" inputmode="decimal"></div><div><label><span class="ar">البوتاسيوم (mmol/L)</span><span class="en">Potassium (mmol/L)</span></label><input type="number" id="k-k" inputmode="decimal" step="0.1"></div><div><label><span class="ar">الكيتونات</span><span class="en">Ketones</span></label><select id="k-ket"><option value="0" data-ar="غير موجودة" data-en="Not present"></option><option value="1" data-ar="موجودة (بول موجب أو β-OHB ≥ 3)" data-en="Present (urine positive or β-OHB ≥ 3)"></option></select></div><div><label><span class="ar">الحالة العقلية</span><span class="en">Mental status</span></label><select id="k-ms"><option value="0" data-ar="واعٍ" data-en="Alert"></option><option value="1" data-ar="نعسان" data-en="Drowsy"></option><option value="2" data-ar="ذهول أو غيبوبة" data-en="Stupor or coma"></option></select></div></div><div id="dk-out"></div><button class="btn" onclick="resetTool('t-dka')"><span class="ar">مسح</span><span class="en">Clear</span></button></div></section>
+<section class="tool" id="t-decide"><div class="card"><h2><span class="ar">قرار الفرز (CTAS)</span><span class="en">Triage Decision (CTAS)</span></h2>
+<p class="sub"><span class="ar">للأطباء: اختر الشكوى، علّم ما تجده، يظهر مستوى CTAS والوقت المستهدف والأوامر الأولية. مسودة تحتاج اعتماد رئيس القسم على دليل CTAS المعتمد.</span><span class="en">For doctors: pick the complaint, tick what you find, get the CTAS level, target time and initial orders. Draft: the ED head must verify against the approved CTAS manual.</span></p>
+<div id="dc-chips" class="dchips"></div>
+<div id="dc-body"></div>
+<button class="btn" onclick="resetTool('t-decide')"><span class="ar">مسح</span><span class="en">Clear</span></button>
+</div></section>
 <section class="card" style="margin-top:6px"><details><summary style="cursor:pointer;font-weight:700;color:var(--navy)"><span class="ar">المراجع</span><span class="en">References</span></summary><ol style="padding-inline-start:20px;font-size:13px;line-height:1.5;direction:ltr;text-align:left"><li><b>NEWS2:</b> Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017.</li><li><b>qSOFA:</b> Singer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315(8):801–810.</li><li><b>GCS:</b> Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. Lancet 1974;2:81–84.</li><li><b>Shock Index:</b> Allgöwer M, Burri C. Schockindex. Dtsch Med Wochenschr 1967;92:1947–1950.</li><li><b>FAST:</b> Kothari RU, et al. The Cincinnati Prehospital Stroke Scale. Ann Emerg Med 1999;33:373–378. Jazan Health Cluster Stroke Care Pathway.</li><li><b>Dehydration (CDS):</b> Goldman RD, et al. Validation of the clinical dehydration scale for children with acute gastroenteritis. Pediatrics 2008;122:545–549.</li><li><b>Ottawa Ankle/Foot:</b> Stiell IG, et al. Implementation of the Ottawa Ankle Rules. JAMA 1994;271:827–832.</li><li><b>Ottawa Knee:</b> Stiell IG, et al. Prospective validation of a decision rule for the use of radiography in acute knee injuries. JAMA 1996;275:611–615.</li><li><b>DKA:</b> Kitabchi AE, et al. Hyperglycemic crises in adult patients with diabetes. Diabetes Care 2009;32:1335–1343. Umpierrez GE, et al. Hyperglycaemic crises in adults with diabetes: a consensus report. Diabetes Care 2024. Glaser N, et al. ISPAD Clinical Practice Consensus Guidelines 2022: DKA and hyperglycemic hyperosmolar state. Pediatr Diabetes 2022;23:835–856.</li><li><b>HEART:</b> Six AJ, Backus BE, Kelder JC. Chest pain in the emergency room: value of the HEART score. Neth Heart J 2008;16:191–196. Gulati M, et al. 2021 AHA/ACC chest pain guideline. Circulation 2021.</li><li><b>CURB-65:</b> Lim WS, et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. Thorax 2003;58:377–382.</li><li><b>Wells (PE):</b> Wells PS, et al. Derivation of a simple clinical model to categorize patients' probability of pulmonary embolism. Thromb Haemost 2000;83:416–420.</li><li><b>Canadian CT Head Rule:</b> Stiell IG, et al. The Canadian CT Head Rule for patients with minor head injury. Lancet 2001;357:1391–1396.</li><li><b>PECARN:</b> Kuppermann N, et al. Identification of children at very low risk of clinically-important brain injuries after head trauma. Lancet 2009;374:1160–1170.</li><li><b>Canadian C-Spine Rule:</b> Stiell IG, et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA 2001;286:1841–1848.</li><li><b>Pathways:</b> Jazan Health Cluster STEMI Pathway (MOC 2.17.2) and Stroke Care Pathway; Samtah General Hospital Emergency Department.</li></ol></details></section>
 </main>
 <footer><div><span class="ar">مستشفى صامطة العام · قسم الطوارئ</span><span class="en">Samtah General Hospital · Emergency Department</span></div><span class="sig">Dr Musawa</span></footer>
 
 <script>
 var LANG="ar";
-var GROUPS=[["nurse","التمريض","Nursing",[["t-news","NEWS2"],["t-qsofa","qSOFA"],["t-gcs","GCS"],["t-si","Shock Index"],["t-fast","FAST"],["t-cds","Dehydration (CDS)"],["t-ank","Ottawa Ankle/Foot"],["t-knee","Ottawa Knee"]]],["doc","الأطباء","Doctors",[["t-dka","DKA"],["t-heart","HEART"],["t-curb","CURB-65"],["t-wells","Wells PE"],["t-cchr","CT Head Rule"],["t-pec","PECARN"],["t-cs","C-Spine"]]]];
+var GROUPS=[["nurse","التمريض","Nursing",[["t-news","NEWS2"],["t-qsofa","qSOFA"],["t-gcs","GCS"],["t-si","Shock Index"],["t-fast","FAST"],["t-cds","Dehydration (CDS)"],["t-ank","Ottawa Ankle/Foot"],["t-knee","Ottawa Knee"]]],["doc","الأطباء","Doctors",[["t-decide","CTAS قرار الفرز"],["t-dka","DKA"],["t-heart","HEART"],["t-curb","CURB-65"],["t-wells","Wells PE"],["t-cchr","CT Head Rule"],["t-pec","PECARN"],["t-cs","C-Spine"]]]];
 var CUR="t-news";
 function $(i){return document.getElementById(i)}
 function num(i){var v=$(i).value;return v===""?null:parseFloat(v)}
@@ -384,7 +395,120 @@ function addTests(){
     r.insertAdjacentHTML("beforeend",h);
   });
 }
-function calcAll(){calcCDS();calcDKA();calcCH();calcP();calcCS();calcNews();calcQ();calcG();calcSI();calcF();calcA();calcK();calcH();calcC();calcW();addTests()}
+
+/* Triage decision (CTAS) */
+var DEC_CUR="chest",DEC_KEY="";
+var DEC_COMMON=[
+["c1",1,"فاقد الوعي أو GCS 3–9، انسداد مجرى هواء، أو توقف قلب أو تنفس","Unresponsive or GCS 3–9, airway obstruction, cardiac or respiratory arrest"],
+["c2",1,"صدمة: هبوط ضغط مع برودة وتعرّق أو تبقّع في الجلد","Shock: hypotension with cold, clammy or mottled skin"],
+["c3",1,"ضيق نفس شديد أو SpO₂ أقل من 90% أو إرهاق تنفسي","Severe respiratory distress, SpO₂ < 90% or tiring"],
+["c4",2,"احتمال صدمة (نبض > 130 أو ضغط انقباضي < 90) أو GCS 10–13","Possible shock (HR > 130 or SBP < 90) or GCS 10–13"],
+["c5",2,"ضيق نفس متوسط أو SpO₂ 90–92%","Moderate respiratory distress or SpO₂ 90–92%"],
+["c6",2,"حرارة ≥ 38 مع ضعف مناعة (كيماوي، نقص أرومات)، أو شكل إنتاني","Fever ≥ 38 with immunosuppression (chemo, neutropenia) or septic appearance"],
+["c7",2,"ألم شديد 8–10 مركزي (رأس، صدر، بطن، ظهر)","Severe pain 8–10, central (head, chest, abdomen, back)"],
+["c8",3,"ضيق نفس خفيف أو SpO₂ 92–94%","Mild respiratory distress or SpO₂ 92–94%"],
+["c9",3,"حرارة ≥ 38.5 (بالغ)","Fever ≥ 38.5 °C (adult)"],
+["c10",3,"ألم شديد 8–10 طرفي، أو متوسط 4–7 مركزي","Severe peripheral pain 8–10, or moderate central pain 4–7"],
+["c11",4,"ألم متوسط 4–7 طرفي، أو ألم خفيف","Moderate peripheral pain 4–7, or mild pain"]];
+var DEC={
+chest:{n:["ألم الصدر","Chest pain"],it:[
+["a1",2,"ألم ضاغط أو عصر مع انتشار، تعرّق، غثيان أو ضيق نفس (مظهر قلبي)","Pressure or squeezing pain with radiation, sweating, nausea or dyspnoea (cardiac features)"],
+["a2",2,"ألم ممزّق للظهر، أو فرق في النبض أو الضغط بين الذراعين (تسلخ أبهر)","Tearing pain to the back or a pulse or BP difference between arms (dissection)"],
+["a3",2,"ألم جنبي مع ضيق نفس أو عوامل خطورة جلطة رئوية","Pleuritic pain with dyspnoea or pulmonary embolism risk factors"],
+["a4",3,"ألم غير نمطي مع عوامل خطر قلبية (سكري، ضغط، تدخين، تاريخ عائلي)","Atypical pain with cardiac risk factors (diabetes, HTN, smoking, family history)"],
+["a5",4,"ألم جداري يزيد باللمس أو الحركة، بدون عوامل خطر","Chest-wall pain reproduced by touch or movement, no risk factors"]],
+o:[["ECG خلال 10 دقائق، مراقبة قلب، خط وريدي","ECG within 10 min, cardiac monitor, IV access"],["Troponin (وتكرار حسب البروتوكول)، CBC، U&E، glucose","Troponin (repeat per protocol), CBC, U&E, glucose"],["أشعة صدر CXR","Chest X-ray"],["Aspirin 300 mg مضغ ما لم يكن ممنوعاً (قبل التأكد من عدم وجود تسلخ أبهر)","Aspirin 300 mg chewed unless contraindicated (not if dissection suspected)"],["إذا ST elevation: كود STEMI حسب مسار تجمع جازان","If ST elevation: activate STEMI code per Jazan cluster pathway"]],
+l:[["t-heart","HEART"],["t-wells","Wells PE"]]},
+abd:{n:["ألم البطن","Abdominal pain"],it:[
+["b1",2,"بطن صلب أو التهاب صفاق، أو ألم لا يتناسب مع الفحص","Rigid abdomen or peritonism, or pain out of proportion to examination"],
+["b2",2,"كتلة نابضة أو إغماء مع ألم بطن أو ظهر (فوق 50 سنة) (AAA)","Pulsatile mass or syncope with abdominal or back pain, over 50 (AAA)"],
+["b3",2,"امرأة حامل أو β-hCG موجب مع ألم أو نزيف (حمل خارج الرحم)","Pregnant or positive β-hCG with pain or bleeding (ectopic)"],
+["b4",2,"قيء دموي أو براز أسود أو دم مع علامات تروية ضعيفة","Haematemesis, melaena or rectal blood with poor perfusion"],
+["b5",2,"قيء صفراوي أو برازي، أو فتق مؤلم لا يرجع","Bilious or faecal vomiting, or a tender irreducible hernia"],
+["b6",3,"حرارة مع ألم موضعي، أو كبر السن (65+)، أو سكري أو ضعف مناعة","Fever with localised pain, age 65+, diabetes or immunosuppression"],
+["b7",4,"ألم خفيف مع قيء أو إسهال، يتحمل السوائل","Mild pain with vomiting or diarrhoea, tolerating fluids"]],
+o:[["مراقبة، خطان وريديان إذا غير مستقر، NPO إذا احتمال جراحة","Monitor, two IV lines if unstable, NPO if surgery possible"],["اختبار حمل β-hCG لكل امرأة في سن الإنجاب قبل الأشعة","β-hCG for every woman of reproductive age before imaging"],["CBC، CRP، U&E، LFT، lipase، lactate، urinalysis، group & screen إذا خطر نزيف","CBC, CRP, U&E, LFT, lipase, lactate, urinalysis, group & screen if bleeding risk"],["مسكن مبكر: paracetamol 1 g IV ± morphine titrated، وondansetron","Early analgesia: paracetamol 1 g IV ± titrated morphine, plus ondansetron"],["اتصل بالجراحة مبكراً عند الخطر؛ FAST والأبهر بالأشعة الصوتية إذا غير مستقر","Call surgery early for red flags; bedside FAST and aorta if unstable"]],
+l:[["t-si","Shock Index"],["G:abdomen","Acute Abdomen guideline"]]},
+sob:{n:["ضيق النفس","Shortness of breath"],it:[
+["s1",1,"صرير (stridor) أو لا يستطيع الكلام، أو ازرقاق","Stridor, unable to speak, or cyanosis"],
+["s2",2,"أزيز مع صعوبة، أو تورم الوجه واللسان بعد أكل أو دواء (تحسس شديد)","Wheeze with difficulty, or face and tongue swelling after food or drug (anaphylaxis)"],
+["s3",2,"ألم صدر جنبي أو تورم ساق مع ضيق نفس (جلطة رئوية)","Pleuritic chest pain or leg swelling with dyspnoea (PE)"],
+["s4",2,"سعال مع حرارة وتنفس سريع (التهاب رئوي شديد) أو قصور قلب واضح","Cough with fever and fast breathing (severe pneumonia) or obvious heart failure"],
+["s5",3,"سعال وحرارة بدون ضيق نفس واضح، أو ربو خفيف يتحسن","Cough and fever without clear dyspnoea, or mild improving asthma"],
+["s6",4,"سعال أو زكام بدون ضيق نفس، علامات حيوية طبيعية","Cough or cold without dyspnoea, normal vital signs"]],
+o:[["أكسجين لـ SpO₂ ≥ 94% (88–92% في COPD)، مراقبة، خط وريدي","Oxygen to SpO₂ ≥ 94% (88–92% in COPD), monitor, IV access"],["VBG أو ABG، ECG، CXR، CBC، U&E","VBG or ABG, ECG, chest X-ray, CBC, U&E"],["أزيز: nebulised salbutamol ± ipratropium وsteroid","Wheeze: nebulised salbutamol ± ipratropium and steroid"],["Troponin وBNP عند الشك بقصور قلب أو ACS","Troponin and BNP if heart failure or ACS suspected"],["Anaphylaxis: epinephrine 0.5 mg IM فوراً","Anaphylaxis: epinephrine 0.5 mg IM immediately"]],
+l:[["t-wells","Wells PE"],["t-curb","CURB-65"],["t-news","NEWS2"]]},
+neuro:{n:["صداع / أعراض عصبية","Headache / neurological"],it:[
+["n1",2,"FAST إيجابي أو ضعف مفاجئ أو اضطراب كلام أو رؤية (جلطة دماغية محتملة)","Positive FAST or sudden weakness, speech or visual loss (possible stroke)"],
+["n2",2,"أسوأ صداع في حياته، بداية مفاجئة (thunderclap)","Worst headache of life, sudden onset (thunderclap)"],
+["n3",2,"صداع مع حرارة وتيبس رقبة أو طفح (التهاب سحايا)","Headache with fever and neck stiffness or rash (meningitis)"],
+["n4",2,"تشنج مستمر أو متكرر، أو نوبة جديدة مع تغير وعي","Ongoing or repeated seizure, or new seizure with altered consciousness"],
+["n5",3,"صداع جديد مع قيء أو ضغط عالٍ شديد أو عمر فوق 50، أو صداع بعد إصابة","New headache with vomiting, severe hypertension, age over 50, or after injury"],
+["n6",3,"نوبة تشنج انتهت والمريض يتحسن","Seizure that has stopped and patient is improving"],
+["n7",4,"صداع نمطي (migraine أو توتر) مع فحص عصبي طبيعي","Typical migraine or tension headache with normal neurological exam"]],
+o:[["سكر الدم فوراً، مراقبة، خط وريدي","Blood glucose immediately, monitor, IV access"],["FAST إيجابي: كود الجلطة حسب مسار جازان، سجل آخر وقت كان فيه طبيعياً (LKW)","Positive FAST: stroke code per Jazan pathway; record last known well (LKW)"],["CT رأس بدون صبغ بسرعة عند الشك بنزيف أو جلطة","Urgent non-contrast CT head if bleed or stroke suspected"],["سحايا: دم cultures ثم ceftriaxone + vancomycin وdexamethasone؛ CT قبل LP إذا يلزم","Meningitis: blood cultures then ceftriaxone + vancomycin and dexamethasone; CT before LP if needed"],["تشنج: lorazepam 4 mg IV (أو midazolam IM) ثم راجع البروتوكول","Seizure: lorazepam 4 mg IV (or IM midazolam), then follow protocol"]],
+l:[["t-fast","FAST"],["t-gcs","GCS"]]},
+fever:{n:["حرارة / عدوى","Fever / infection"],it:[
+["f1",1,"صدمة إنتانية: ضغط منخفض لا يستجيب أو lactate مرتفع جداً","Septic shock: persistent hypotension or very high lactate"],
+["f2",2,"NEWS2 ≥ 5 أو qSOFA ≥ 2 أو أي علامة خطر (إنتان محتمل)","NEWS2 ≥ 5, qSOFA ≥ 2 or any red flag (possible sepsis)"],
+["f3",2,"حرارة مع طفح لا يبيض بالضغط أو تيبس رقبة","Fever with non-blanching rash or neck stiffness"],
+["f4",2,"حرارة مع نقص أرومات أو علاج كيماوي أو زراعة أعضاء","Fever with neutropenia, chemotherapy or transplant"],
+["f5",3,"حرارة ≥ 38.5 مع علامات حيوية مقبولة وعدوى واضحة المصدر","Fever ≥ 38.5 with acceptable vital signs and a clear source"],
+["f6",4,"حرارة خفيفة مع أعراض بسيطة (زكام، حلق)، تشرب وتأكل","Low-grade fever with minor symptoms (cold, sore throat), eating and drinking"]],
+o:[["مراقبة، خطان وريديان، أكسجين لـ SpO₂ ≥ 94%","Monitor, two IV lines, oxygen for SpO₂ ≥ 94%"],["Lactate، blood cultures ×2، CBC، U&E، LFT، coagulation، VBG","Lactate, blood cultures ×2, CBC, U&E, LFT, coagulation, VBG"],["مضاد حيوي وريدي خلال ساعة عند الإنتان أو الصدمة","IV antibiotic within 1 hour if sepsis or shock"],["سوائل 30 mL/kg balanced crystalloid عند هبوط الضغط أو lactate ≥ 4","30 mL/kg balanced crystalloid for hypotension or lactate ≥ 4"],["فعّل مسار الإنتان؛ راجع مصدر العدوى (صدر، بول، بطن، جلد)","Activate the sepsis pathway; look for the source (chest, urine, abdomen, skin)"]],
+l:[["t-news","NEWS2"],["t-qsofa","qSOFA"],["G:sepsis","Sepsis guideline"]]},
+head:{n:["إصابة الرأس","Head injury"],it:[
+["h1",1,"GCS ≤ 9 أو انسداد مجرى الهواء","GCS ≤ 9 or airway compromise"],
+["h2",2,"GCS 10–13، أو علامات كسر قاعدة الجمجمة، أو كسر منخسف، أو إصابة نافذة","GCS 10–13, signs of skull base fracture, depressed fracture or penetrating injury"],
+["h3",2,"آلية خطيرة (سقوط > متر، حادث سرعة عالية، قذف من المركبة) أو تشنج","Dangerous mechanism (fall > 1 m, high-speed crash, ejection) or seizure"],
+["h4",3,"فقدان وعي أو فقدان ذاكرة أو قيء متكرر أو صداع شديد، GCS 14–15","Loss of consciousness, amnesia, repeated vomiting or severe headache, GCS 14–15"],
+["h5",3,"مضادات تخثر أو اضطراب نزف، أو عمر 65+","Anticoagulants or bleeding disorder, or age 65+"],
+["h6",4,"إصابة خفيفة بدون فقدان وعي، GCS 15، بدون علامات خطر","Minor injury without loss of consciousness, GCS 15, no red flags"]],
+o:[["تثبيت الرقبة (c-spine) حتى يُستبعد الكسر، مراقبة GCS","Immobilise the c-spine until cleared, monitor GCS"],["سكر الدم، ABCs، السيطرة على النزيف","Blood glucose, ABCs, control bleeding"],["CT رأس بدون صبغ حسب Canadian CT Head Rule (PECARN للأطفال)","Non-contrast CT head per Canadian CT Head Rule (PECARN for children)"],["مضادات التخثر: CT رأس حتى مع إصابة خفيفة، وراجع INR","Anticoagulants: CT head even if minor; check INR"],["GCS ≤ 8: تأمين المجرى، وتواصل مع RCC للتحويل","GCS ≤ 8: secure the airway and contact RCC for transfer"]],
+l:[["t-cchr","CT Head Rule"],["t-cs","C-Spine"],["t-gcs","GCS"],["G:head","Head trauma guideline"]]}
+};
+var DEC_LV=[
+{t:["فوري","Immediate"],bed:["غرفة الإنعاش الآن، الطبيب فوراً، لا انتظار","Resuscitation room now, doctor immediately, no waiting"],re:["مراقبة مستمرة","Continuous monitoring"]},
+{t:["≤ 15 دقيقة","≤ 15 min"],bed:["سرير مراقَب، الطبيب خلال 15 دقيقة","Monitored bed, doctor within 15 minutes"],re:["إعادة التقييم كل 15 دقيقة","Reassess every 15 min"]},
+{t:["≤ 30 دقيقة","≤ 30 min"],bed:["منطقة عاجلة، الطبيب خلال 30 دقيقة","Urgent area, doctor within 30 minutes"],re:["إعادة التقييم كل 30 دقيقة","Reassess every 30 min"]},
+{t:["≤ 60 دقيقة","≤ 60 min"],bed:["مسار «تسكين وخروج»: الطبيب خلال 60 دقيقة، مسكن بدون تحاليل","Analgesia-and-discharge path: doctor within 60 minutes, analgesic, no tests"],re:["إعادة التقييم كل 60 دقيقة","Reassess every 60 min"]},
+{t:["≤ 120 دقيقة","≤ 120 min"],bed:["غير عاجل: مسار «تسكين وخروج»، الطبيب خلال 120 دقيقة، مسكن بدون تحاليل","Non-urgent: analgesia-and-discharge path, doctor within 120 minutes, analgesic, no tests"],re:["إعادة التقييم كل 120 دقيقة","Reassess every 120 min"]}];
+var DEC_LOW=[["تأكد أنه لا توجد علامة خطر (ألم صدر قلبي، إنتان، علامات جلطة، نزيف، حمل مع ألم). إن وُجدت: ارفع المستوى وارجع للأوامر الكاملة.","Confirm no red flag (cardiac-type chest pain, sepsis markers, stroke signs, bleeding, pregnancy with pain). If present: raise the level and use the full orders."],["مسكن حسب أمر الطبيب (أو البروتوكول المعتمد لاحقاً).","Analgesic on the doctor's order (or an approved protocol later)."],["بدون تحاليل أو أشعة روتينية.","No routine tests or imaging."],["الخروج مع تعليمات مكتوبة ومتى يرجع للطوارئ.","Discharge with written advice and when to return to the ED."],["نصيحة بمراجعة مركز الرعاية الأولية لتوفر أخصائيي طب الأسرة (موعد عبر صحتي).","Advise attending the primary care centre, where family-medicine specialists are available (Sehhaty appointment)."]];
+var GL={abdomen:"https://drmusawa.com/ed/en/abdomen.html",sepsis:"https://drmusawa.com/ed/en/sepsis.html",head:"https://drmusawa.com/ed/en/head.html"};
+function decRender(){
+  var key=DEC_CUR+"|"+LANG;if(key===DEC_KEY)return;DEC_KEY=key;
+  var keep={};var old=document.querySelectorAll("#dc-body .dcx");for(var q=0;q<old.length;q++)if(old[q].checked)keep[old[q].dataset.id]=1;
+  var ch="";Object.keys(DEC).forEach(function(k){ch+='<button class="'+(k===DEC_CUR?"on":"")+'" onclick="decPick(\''+k+'\')">'+T(DEC[k].n[0],DEC[k].n[1])+'</button>'});
+  $("dc-chips").innerHTML=ch;
+  var row=function(a,cls){return '<label class="chk"><input type="checkbox" class="'+cls+'" data-l="'+a[1]+'" data-id="'+a[0]+'"><span class="dlv l'+a[1]+'">'+a[1]+'</span><span>'+T(a[2],a[3])+'</span></label>'};
+  var h='<div class="dgrp">'+T("علامات الشكوى","Complaint findings")+'</div>';
+  DEC[DEC_CUR].it.forEach(function(a){h+=row(a,"dcx")});
+  h+='<div class="dgrp">'+T("العلامات الحيوية والألم (تنطبق على كل الشكاوى)","Vital signs and pain (apply to every complaint)")+'</div>';
+  DEC_COMMON.forEach(function(a){h+=row(a,"dcx")});
+  h+='<div id="dc-out"></div>';$("dc-body").innerHTML=h;var nw=document.querySelectorAll("#dc-body .dcx");for(var q=0;q<nw.length;q++)if(keep[nw[q].dataset.id])nw[q].checked=true;
+}
+function decPick(k){DEC_CUR=k;decRender();calcDec()}
+function calcDec(){
+  decRender();
+  var c=document.querySelectorAll("#t-decide .dcx"),lv=9,sel=[];
+  for(var i=0;i<c.length;i++)if(c[i].checked){var l=+c[i].dataset.l;if(l<lv)lv=l;sel.push(c[i].parentNode.lastChild.textContent)}
+  if(lv===9){$("dc-out").innerHTML='<p class="sub">'+T("علّم ما تجده لتظهر النتيجة. إذا ما فيه أي علامة، ابدأ بالأعلى خطورة.","Tick what you find to see the result. Start from the most severe items.")+'</p>';return}
+  var d=DEC[DEC_CUR],L=DEC_LV[lv-1],cols=["","#c62828","#e8590c","#a87900","#1b7f4b","#1f5fa8"];
+  var h='<div class="dres l'+lv+'"><div class="big">CTAS '+lv+' · '+T(L.t[0],L.t[1])+'</div><div class="act" style="font-weight:700;margin-top:2px">'+T(L.bed[0],L.bed[1])+'</div><div class="sub" style="margin:2px 0 0">'+T(L.re[0],L.re[1])+'. '+T("أعد الفرز عند أي تغير في الحالة.","Re-triage on any change in condition.")+'</div>';
+  var OL=lv>=4?DEC_LOW:d.o;h+='<h4>'+(lv>=4?T("مسار تسكين وخروج (بدون تحاليل)","Analgesia and discharge (no tests)"):T("أوامر أولية مقترحة","Suggested initial orders")+' · '+T(d.n[0],d.n[1]))+'</h4><ul>';OL.forEach(function(o){h+='<li>'+T(o[0],o[1])+'</li>'});h+='</ul>';
+  h+='<div class="lk">';d.l.forEach(function(x){
+    if(x[0].indexOf("G:")===0)h+='<a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="'+GL[x[0].slice(2)]+'">'+x[1]+'</a>';
+    else h+='<button class="btn" onclick="show(\''+x[0]+'\');window.scrollTo(0,0)">'+x[1]+'</button>'});
+  h+='<button class="btn" onclick="decCopy()">'+T("نسخ كملاحظة","Copy as note")+'</button></div>';
+  h+='<small style="display:block;margin-top:8px;color:var(--mut)">'+T("مسودة: المستوى هو الأعلى خطورة بين ما علّمته. الحكم السريري وبروتوكولات المستشفى فوق الأداة. لا تُدخل أي بيانات تعريفية للمريض.","Draft: the level is the most severe of what you ticked. Clinical judgement and hospital protocols come first. Do not enter patient identifiers.")+'</small></div>';
+  $("dc-out").innerHTML=h;window.DEC_LAST={lv:lv,sel:sel};
+}
+function decCopy(){
+  var d=DEC[DEC_CUR],x=window.DEC_LAST;if(!x)return;
+  var t="CTAS "+x.lv+" ("+DEC_LV[x.lv-1].t[1]+") - "+d.n[1]+"\nFindings: "+x.sel.join("; ")+(x.lv>=4?"\nPath: analgesia and discharge, no tests; advise primary care (family medicine). ":"\nSuggested orders: "+d.o.map(function(o){return o[1]}).join("; "));
+  var fb=function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()};try{navigator.clipboard.writeText(t).catch(fb)}catch(e){fb()}
+}
+function calcAll(){calcDec();calcCDS();calcDKA();calcCH();calcP();calcCS();calcNews();calcQ();calcG();calcSI();calcF();calcA();calcK();calcH();calcC();calcW();addTests()}
 document.addEventListener("input",calcAll);document.addEventListener("change",calcAll);
 setOptions();buildNav();calcAll();
 </script></body></html>
