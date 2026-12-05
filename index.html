@@ -362,7 +362,10 @@ function calcDKA(){
     if(gMg>=600&&osm>=320)rows.push([T("تنبيه","Alert"),T("سمات HHS متداخلة: أبلغ الطبيب","Overlapping HHS features: tell the doctor")]);
   }
   var kmsg="";
-  if(k!==null&&!isNaN(k)){kmsg=k<3.3?T("البوتاسيوم أقل من 3.3: لا تبدأ الأنسولين قبل تصحيحه (حسب الطبيب).","Potassium below 3.3: do not start insulin until corrected (per the doctor)."):k>5.2?T("البوتاسيوم أعلى من 5.2: لا بوتاسيوم في المحلول وراقبه كل ساعة.","Potassium above 5.2: no potassium in fluids and check hourly."):T("البوتاسيوم 3.3–5.2: يُضاف بوتاسيوم حسب البروتوكول.","Potassium 3.3–5.2: add potassium per protocol.");rows.push(["K⁺",k+" mmol/L"])}
+  if(k!==null&&!isNaN(k)){
+    if(!child)kmsg=k<3.5?T("البوتاسيوم أقل من 3.5: أجّل الأنسولين وابدأ تعويض البوتاسيوم (حوالي 10 mmol/ساعة) حتى يتجاوز 3.5، بقرار الطبيب.","Potassium below 3.5: delay insulin and start potassium (about 10 mmol/h) until above 3.5, per the doctor."):k>5.0?T("البوتاسيوم أعلى من 5.0: لا بوتاسيوم الآن، أعد القياس بعد ساعتين.","Potassium above 5.0: no potassium now; recheck in 2 hours."):T("البوتاسيوم 3.5–5.0: ابدأ تعويض البوتاسيوم لإبقائه بين 4 و5 mmol/L.","Potassium 3.5–5.0: start potassium to keep it at 4–5 mmol/L.");
+    else kmsg=k<3.0?T("البوتاسيوم أقل من 3.0: أجّل الأنسولين، بوتاسيوم لا يتجاوز 0.5 mmol/kg/ساعة مع مراقبة القلب، بقرار الطبيب.","Potassium below 3.0: delay insulin; potassium not above 0.5 mmol/kg/h with cardiac monitoring, per the doctor."):k>5.5?T("البوتاسيوم أعلى من 5.5: لا بوتاسيوم، وقِسه كل ساعة.","Potassium above 5.5: no potassium; measure hourly."):T("البوتاسيوم 3.0–5.5: أضف بوتاسيوم 40 mmol/L للسوائل بعد التأكد من وجود بول.","Potassium 3.0–5.5: add potassium 40 mmol/L to the fluids once urine output is confirmed.");
+    rows.push(["K⁺",k+" mmol/L"])}
   var tb='<table>';rows.forEach(function(r){tb+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'});tb+='</table>';
   $("dk-out").innerHTML=box(cls,head+(kmsg?'<div class="act">'+kmsg+'</div>':'')+(rows.length?tb:'')+'<div style="margin-top:6px;font-size:13px">'+T("التصنيف: ADA للبالغين وISPAD للأطفال. العلاج حسب بروتوكول القسم.","Classification: ADA for adults, ISPAD for children. Treatment per the department protocol.")+'</div>');
 }
@@ -525,7 +528,7 @@ function dkTx(){
     var iso=function(t){return t.replace(/(<[^>]*>)|([\d.]+(?:–[\d.]+)?%?(?: ?(?:units\/h|U\/kg\/h|mL\/kg\/h|mL\/kg|g\/kg|mL\/h|mL|g))?)/g,function(m,tag,num){return tag?tag:'\u2066'+num+'\u2069'})};var row=function(a,b){h+='<tr><td>'+iso(a)+'</td><td>'+iso(b)+'</td></tr>'};
     if(!child){
       row(T("سوائل الساعة الأولى","First-hour fluids"),T("0.9% saline: 1 لتر خلال ساعة (ضغط انقباضي < 90: 1–2 لتر)، ثم 250–500 mL/ساعة حسب الدورة الدموية","0.9% saline: 1 L over 1 hour (SBP < 90: 1–2 L), then 250–500 mL/h guided by haemodynamics"));
-      row(T("الأنسولين (بعد معرفة K⁺ وأنه ≥ 3.3)","Insulin (once K⁺ known and ≥ 3.3)"),'<b>'+f(w*0.1)+' '+T("وحدة/ساعة","units/h")+'</b> (0.1 U/kg/h) '+T("= "+f(w*0.1)+" mL/ساعة بتركيز 50 وحدة في 50 mL","= "+f(w*0.1)+" mL/h at 50 units in 50 mL"));
+      row(T("الأنسولين (بعد معرفة K⁺ وأنه > 3.5)","Insulin (once K⁺ known and above 3.5)"),'<b>'+f(w*0.1)+' '+T("وحدة/ساعة","units/h")+'</b> (0.1 U/kg/h) '+T("= "+f(w*0.1)+" mL/ساعة بتركيز 50 وحدة في 50 mL","= "+f(w*0.1)+" mL/h at 50 units in 50 mL"));
       row(T("الحد الأدنى للبول","Minimum urine output"),'<b>'+f(w*0.5)+' mL/'+T("ساعة","h")+'</b> (0.5 mL/kg/h)');
       row(T("عند سكر < 250 mg/dL (13.9 mmol/L)","When glucose < 250 mg/dL (13.9 mmol/L)"),T("أضف 10% dextrose بمعدل 125 mL/ساعة، ولا توقف الأنسولين","Add 10% dextrose at 125 mL/h; do not stop insulin"));
       row(T("البيكربونات","Bicarbonate"),T("ليس روتينياً؛ بقرار الأعلى فقط إذا pH < 7.0","Not routine; on a senior's decision only if pH < 7.0"));
